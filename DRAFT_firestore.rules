@@ -1,0 +1,464 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Phase 4 Global Safety Net: Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -----------------------------------------------------------------------
+    // Phase 3: Reusable Hardened Global Primitives
+    // -----------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function callerEmailLower() {
+      return request.auth.token.email is string ? request.auth.token.email.lower() : '';
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && callerEmailLower() == 'sam266800@gmail.com';
+    }
+
+    function isValidOrderStatusCode(st) {
+      return st in [
+        'APPLIED',
+        'ELIGIBILITY_REJECTED',
+        'PENDING_PAYMENT',
+        'PAID',
+        'IN_PROGRESS',
+        'PDF_UPLOADED',
+        'UNDER_REVIEW',
+        'REVISION_REQUIRED',
+        'APPROVED',
+        'DELIVERED',
+        'CANCELLED',
+        'REFUND_PENDING',
+        'REFUNDED'
+      ];
+    }
+
+    function isValidDocumentStage(stage) {
+      return stage in [
+        'Applied',
+        'Not Eligible',
+        'Pending Payment',
+        'Queued',
+        'In Progress',
+        'Under Review',
+        'Revision Required',
+        'Ready',
+        'Delivered',
+        'Cancelled',
+        'Refunded'
+      ];
+    }
+
+    function isValidOrderStatusRecord(data, orderNumberPath) {
+      return data.keys().hasAll([
+          'orderNumber',
+          'backendOrderId',
+          'customerUid',
+          'customerEmail',
+          'customerName',
+          'serviceTitle',
+          'projectTitle',
+          'status',
+          'documentStage',
+          'previousStage',
+          'amountPaise',
+          'isFreeEdit',
+          'updatedByRole',
+          'note',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'orderNumber',
+          'backendOrderId',
+          'customerUid',
+          'customerEmail',
+          'customerName',
+          'serviceTitle',
+          'projectTitle',
+          'status',
+          'documentStage',
+          'previousStage',
+          'amountPaise',
+          'isFreeEdit',
+          'updatedByRole',
+          'note',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.orderNumber is string &&
+        data.orderNumber.size() >= 3 &&
+        data.orderNumber.size() <= 40 &&
+        data.orderNumber.matches('^[A-Za-z0-9_\\-]+$') &&
+        data.orderNumber == orderNumberPath &&
+        data.backendOrderId is int &&
+        data.backendOrderId >= 1 &&
+        data.customerUid is string &&
+        data.customerUid.size() >= 1 &&
+        data.customerUid.size() <= 128 &&
+        data.customerUid.matches('^[A-Za-z0-9_\\-]+$') &&
+        data.customerEmail is string &&
+        data.customerEmail.size() >= 5 &&
+        data.customerEmail.size() <= 180 &&
+        data.customerEmail == data.customerEmail.lower() &&
+        data.customerName is string &&
+        data.customerName.size() >= 1 &&
+        data.customerName.size() <= 120 &&
+        data.serviceTitle is string &&
+        data.serviceTitle.size() >= 1 &&
+        data.serviceTitle.size() <= 180 &&
+        data.projectTitle is string &&
+        data.projectTitle.size() >= 1 &&
+        data.projectTitle.size() <= 200 &&
+        isValidOrderStatusCode(data.status) &&
+        isValidDocumentStage(data.documentStage) &&
+        data.previousStage is string &&
+        data.previousStage.size() <= 40 &&
+        data.amountPaise is int &&
+        data.amountPaise >= 0 &&
+        data.isFreeEdit is bool &&
+        data.updatedByRole in ['customer', 'admin', 'system'] &&
+        data.note is string &&
+        data.note.size() <= 500 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminNotification(data, notifIdPath) {
+      return data.keys().hasAll([
+          'notificationId',
+          'type',
+          'orderNumber',
+          'backendOrderId',
+          'customerUid',
+          'customerEmail',
+          'customerName',
+          'serviceTitle',
+          'projectTitle',
+          'amountPaise',
+          'isFreeEdit',
+          'message',
+          'isRead',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'notificationId',
+          'type',
+          'orderNumber',
+          'backendOrderId',
+          'customerUid',
+          'customerEmail',
+          'customerName',
+          'serviceTitle',
+          'projectTitle',
+          'amountPaise',
+          'isFreeEdit',
+          'message',
+          'isRead',
+          'createdAt'
+        ]) &&
+        data.notificationId is string &&
+        data.notificationId.size() >= 3 &&
+        data.notificationId.size() <= 128 &&
+        data.notificationId.matches('^[A-Za-z0-9_\\-]+$') &&
+        data.notificationId == notifIdPath &&
+        data.type in ['new_order', 'payment_submitted', 'revision_requested'] &&
+        data.orderNumber is string &&
+        data.orderNumber.size() >= 3 &&
+        data.orderNumber.size() <= 40 &&
+        data.orderNumber.matches('^[A-Za-z0-9_\\-]+$') &&
+        data.backendOrderId is int &&
+        data.backendOrderId >= 1 &&
+        data.customerUid is string &&
+        data.customerUid.size() >= 1 &&
+        data.customerUid.size() <= 128 &&
+        data.customerUid.matches('^[A-Za-z0-9_\\-]+$') &&
+        data.customerEmail is string &&
+        data.customerEmail.size() >= 5 &&
+        data.customerEmail.size() <= 180 &&
+        data.customerEmail == data.customerEmail.lower() &&
+        data.customerName is string &&
+        data.customerName.size() >= 1 &&
+        data.customerName.size() <= 120 &&
+        data.serviceTitle is string &&
+        data.serviceTitle.size() >= 1 &&
+        data.serviceTitle.size() <= 180 &&
+        data.projectTitle is string &&
+        data.projectTitle.size() >= 1 &&
+        data.projectTitle.size() <= 200 &&
+        data.amountPaise is int &&
+        data.amountPaise >= 0 &&
+        data.isFreeEdit is bool &&
+        data.message is string &&
+        data.message.size() >= 1 &&
+        data.message.size() <= 400 &&
+        data.isRead is bool &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCustomerNotification(data, notifIdPath) {
+      return data.keys().hasAll([
+          'notificationId',
+          'orderNumber',
+          'backendOrderId',
+          'customerUid',
+          'customerEmail',
+          'projectTitle',
+          'fromStage',
+          'toStage',
+          'status',
+          'message',
+          'isRead',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'notificationId',
+          'orderNumber',
+          'backendOrderId',
+          'customerUid',
+          'customerEmail',
+          'projectTitle',
+          'fromStage',
+          'toStage',
+          'status',
+          'message',
+          'isRead',
+          'createdAt'
+        ]) &&
+        data.notificationId is string &&
+        data.notificationId.size() >= 3 &&
+        data.notificationId.size() <= 128 &&
+        data.notificationId.matches('^[A-Za-z0-9_\\-]+$') &&
+        data.notificationId == notifIdPath &&
+        data.orderNumber is string &&
+        data.orderNumber.size() >= 3 &&
+        data.orderNumber.size() <= 40 &&
+        data.orderNumber.matches('^[A-Za-z0-9_\\-]+$') &&
+        data.backendOrderId is int &&
+        data.backendOrderId >= 1 &&
+        data.customerUid is string &&
+        data.customerUid.size() >= 1 &&
+        data.customerUid.size() <= 128 &&
+        data.customerUid.matches('^[A-Za-z0-9_\\-]+$') &&
+        data.customerEmail is string &&
+        data.customerEmail.size() >= 5 &&
+        data.customerEmail.size() <= 180 &&
+        data.customerEmail == data.customerEmail.lower() &&
+        data.projectTitle is string &&
+        data.projectTitle.size() >= 1 &&
+        data.projectTitle.size() <= 200 &&
+        data.fromStage is string &&
+        data.fromStage.size() >= 1 &&
+        data.fromStage.size() <= 40 &&
+        data.toStage is string &&
+        data.toStage.size() >= 1 &&
+        data.toStage.size() <= 40 &&
+        isValidOrderStatusCode(data.status) &&
+        data.message is string &&
+        data.message.size() >= 1 &&
+        data.message.size() <= 400 &&
+        data.isRead is bool &&
+        data.createdAt is timestamp;
+    }
+
+    function isOrderOwner(data) {
+      return isVerifiedUser() && (
+        data.customerUid == request.auth.uid ||
+        (callerEmailLower() != '' && data.customerEmail.lower() == callerEmailLower())
+      );
+    }
+
+    function isTerminalOrderStatus(st) {
+      return st in ['CANCELLED', 'REFUNDED', 'ELIGIBILITY_REJECTED'];
+    }
+
+    // -----------------------------------------------------------------------
+    // Collection 1: /admins/{adminId}
+    // -----------------------------------------------------------------------
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // -----------------------------------------------------------------------
+    // Collection 2: /order_statuses/{orderNumber}
+    // -----------------------------------------------------------------------
+    match /order_statuses/{orderNumber} {
+      allow get: if isValidId(orderNumber) && isVerifiedUser() && (resource == null || isAdmin() || isOrderOwner(existing()));
+      allow list: if isVerifiedUser() && (
+        isAdmin() ||
+        resource.data.customerUid == request.auth.uid ||
+        (callerEmailLower() != '' && resource.data.customerEmail == callerEmailLower())
+      );
+
+      allow create: if isVerifiedUser() &&
+        isValidId(orderNumber) &&
+        isValidOrderStatusRecord(incoming(), orderNumber) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            incoming().customerUid == request.auth.uid &&
+            incoming().customerEmail == callerEmailLower() &&
+            incoming().updatedByRole == 'customer' &&
+            (
+              (incoming().status == 'APPLIED' && incoming().documentStage == 'Applied') ||
+              (incoming().isFreeEdit == true && incoming().status == 'PAID' && incoming().documentStage == 'Queued' && incoming().amountPaise == 0)
+            )
+          )
+        );
+
+      allow update: if isVerifiedUser() &&
+        isValidId(orderNumber) &&
+        isValidOrderStatusRecord(incoming(), orderNumber) &&
+        incoming().orderNumber == existing().orderNumber &&
+        incoming().backendOrderId == existing().backendOrderId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            !isTerminalOrderStatus(existing().status) &&
+            isOrderOwner(existing()) &&
+            incoming().customerEmail == existing().customerEmail &&
+            incoming().amountPaise == existing().amountPaise &&
+            incoming().isFreeEdit == existing().isFreeEdit &&
+            (
+              // Customer action 1: Link Firebase UID to own order matching verified email
+              (
+                existing().customerUid == 'unlinked' &&
+                incoming().customerUid == request.auth.uid &&
+                incoming().diff(existing()).affectedKeys().hasOnly(['customerUid', 'updatedAt'])
+              ) ||
+              // Customer action 2: Payment confirmed (PENDING_PAYMENT -> PAID)
+              (
+                existing().status == 'PENDING_PAYMENT' &&
+                incoming().status == 'PAID' &&
+                incoming().documentStage == 'Queued' &&
+                incoming().previousStage == existing().documentStage &&
+                incoming().updatedByRole == 'customer' &&
+                incoming().customerUid == existing().customerUid &&
+                incoming().diff(existing()).affectedKeys().hasOnly(['status', 'documentStage', 'previousStage', 'updatedByRole', 'note', 'updatedAt'])
+              ) ||
+              // Customer action 3: Mark delivered on download (APPROVED -> DELIVERED)
+              (
+                existing().status == 'APPROVED' &&
+                incoming().status == 'DELIVERED' &&
+                incoming().documentStage == 'Delivered' &&
+                incoming().previousStage == existing().documentStage &&
+                incoming().updatedByRole == 'customer' &&
+                incoming().customerUid == existing().customerUid &&
+                incoming().diff(existing()).affectedKeys().hasOnly(['status', 'documentStage', 'previousStage', 'updatedByRole', 'note', 'updatedAt'])
+              ) ||
+              // Customer action 4: Request revision after approval/delivery
+              (
+                (existing().status == 'APPROVED' || existing().status == 'DELIVERED') &&
+                incoming().status == 'REVISION_REQUIRED' &&
+                incoming().documentStage == 'Revision Required' &&
+                incoming().previousStage == existing().documentStage &&
+                incoming().updatedByRole == 'customer' &&
+                incoming().customerUid == existing().customerUid &&
+                incoming().diff(existing()).affectedKeys().hasOnly(['status', 'documentStage', 'previousStage', 'updatedByRole', 'note', 'updatedAt'])
+              )
+            )
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(orderNumber);
+    }
+
+    // -----------------------------------------------------------------------
+    // Collection 3: /admin_notifications/{notificationId}
+    // -----------------------------------------------------------------------
+    match /admin_notifications/{notificationId} {
+      allow get: if isAdmin() && isValidId(notificationId);
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser() &&
+        isValidId(notificationId) &&
+        isValidAdminNotification(incoming(), notificationId) &&
+        incoming().createdAt == request.time &&
+        incoming().isRead == false &&
+        existsAfter(/databases/$(database)/documents/order_statuses/$(incoming().orderNumber)) &&
+        (
+          isAdmin() ||
+          (
+            incoming().customerUid == request.auth.uid &&
+            incoming().customerEmail == callerEmailLower()
+          )
+        );
+
+      allow update: if isAdmin() &&
+        isValidId(notificationId) &&
+        isValidAdminNotification(incoming(), notificationId) &&
+        incoming().notificationId == existing().notificationId &&
+        incoming().orderNumber == existing().orderNumber &&
+        incoming().customerUid == existing().customerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['isRead']);
+
+      allow delete: if isAdmin() && isValidId(notificationId);
+    }
+
+    // -----------------------------------------------------------------------
+    // Collection 4: /customer_notifications/{notificationId}
+    // -----------------------------------------------------------------------
+    match /customer_notifications/{notificationId} {
+      allow get: if isValidId(notificationId) && (isAdmin() || isOrderOwner(existing()));
+      allow list: if isVerifiedUser() && (
+        isAdmin() ||
+        resource.data.customerUid == request.auth.uid ||
+        (callerEmailLower() != '' && resource.data.customerEmail == callerEmailLower())
+      );
+
+      allow create: if isAdmin() &&
+        isValidId(notificationId) &&
+        isValidCustomerNotification(incoming(), notificationId) &&
+        incoming().createdAt == request.time &&
+        incoming().isRead == false &&
+        existsAfter(/databases/$(database)/documents/order_statuses/$(incoming().orderNumber));
+
+      allow update: if isVerifiedUser() &&
+        isValidId(notificationId) &&
+        isValidCustomerNotification(incoming(), notificationId) &&
+        incoming().notificationId == existing().notificationId &&
+        incoming().orderNumber == existing().orderNumber &&
+        incoming().customerUid == existing().customerUid &&
+        incoming().customerEmail == existing().customerEmail &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          isAdmin() ||
+          (
+            isOrderOwner(existing()) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['isRead'])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(notificationId);
+    }
+  }
+}

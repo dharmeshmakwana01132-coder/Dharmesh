@@ -1,0 +1,405 @@
+{
+  "entities": {
+    "OrderStatusRecord": {
+      "title": "OrderStatusRecord",
+      "description": "Real-time order status projection for customer tracking and live status transitions.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "description": "Unique human-readable Project Market order number.",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "backendOrderId": {
+          "type": "integer",
+          "description": "Numeric order ID from the primary transactional backend."
+        },
+        "customerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the customer who owns this order, or 'unlinked' before Google sign-in.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Lowercase customer email address for verified ownership matching.",
+          "minLength": 5,
+          "maxLength": 180
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "serviceTitle": {
+          "type": "string",
+          "description": "Ordered service title.",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "projectTitle": {
+          "type": "string",
+          "description": "Customer document or project title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "description": "Canonical backend order workflow status.",
+          "enum": [
+            "APPLIED",
+            "ELIGIBILITY_REJECTED",
+            "PENDING_PAYMENT",
+            "PAID",
+            "IN_PROGRESS",
+            "PDF_UPLOADED",
+            "UNDER_REVIEW",
+            "REVISION_REQUIRED",
+            "APPROVED",
+            "DELIVERED",
+            "CANCELLED",
+            "REFUND_PENDING",
+            "REFUNDED"
+          ]
+        },
+        "documentStage": {
+          "type": "string",
+          "description": "Simplified real-time customer document milestone.",
+          "enum": [
+            "Applied",
+            "Not Eligible",
+            "Pending Payment",
+            "Queued",
+            "In Progress",
+            "Under Review",
+            "Revision Required",
+            "Ready",
+            "Delivered",
+            "Cancelled",
+            "Refunded"
+          ]
+        },
+        "previousStage": {
+          "type": "string",
+          "description": "Previous document milestone prior to the latest update.",
+          "maxLength": 40
+        },
+        "amountPaise": {
+          "type": "integer",
+          "description": "Order total in INR paise (0 for free Edit Document requests)."
+        },
+        "isFreeEdit": {
+          "type": "boolean",
+          "description": "Whether this order is a free Edit Document request."
+        },
+        "updatedByRole": {
+          "type": "string",
+          "description": "Actor role that triggered the latest update.",
+          "enum": ["customer", "admin", "system"]
+        },
+        "note": {
+          "type": "string",
+          "description": "Short status or release note.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the Firestore order projection was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest status update."
+        }
+      },
+      "required": [
+        "orderNumber",
+        "backendOrderId",
+        "customerUid",
+        "customerEmail",
+        "customerName",
+        "serviceTitle",
+        "projectTitle",
+        "status",
+        "documentStage",
+        "previousStage",
+        "amountPaise",
+        "isFreeEdit",
+        "updatedByRole",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminNotification": {
+      "title": "AdminNotification",
+      "description": "Real-time notification delivered to administrators when a new customer order or payment arrives.",
+      "type": "object",
+      "properties": {
+        "notificationId": {
+          "type": "string",
+          "description": "Unique notification document identifier.",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "description": "Category of admin alert.",
+          "enum": ["new_order", "payment_submitted", "revision_requested"]
+        },
+        "orderNumber": {
+          "type": "string",
+          "description": "Associated order number.",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "backendOrderId": {
+          "type": "integer",
+          "description": "Numeric order ID."
+        },
+        "customerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the customer submitting the notification.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Customer email address.",
+          "minLength": 5,
+          "maxLength": 180
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "serviceTitle": {
+          "type": "string",
+          "description": "Service title ordered.",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "projectTitle": {
+          "type": "string",
+          "description": "Customer project title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "amountPaise": {
+          "type": "integer",
+          "description": "Order value in paise."
+        },
+        "isFreeEdit": {
+          "type": "boolean",
+          "description": "True for free Edit Document orders."
+        },
+        "message": {
+          "type": "string",
+          "description": "Human-readable notification message for the owner console.",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "isRead": {
+          "type": "boolean",
+          "description": "Whether the administrator has acknowledged the notification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the notification was created."
+        }
+      },
+      "required": [
+        "notificationId",
+        "type",
+        "orderNumber",
+        "backendOrderId",
+        "customerUid",
+        "customerEmail",
+        "customerName",
+        "serviceTitle",
+        "projectTitle",
+        "amountPaise",
+        "isFreeEdit",
+        "message",
+        "isRead",
+        "createdAt"
+      ]
+    },
+    "CustomerNotification": {
+      "title": "CustomerNotification",
+      "description": "Real-time notification delivered to customers when an order transitions from In Progress to Ready.",
+      "type": "object",
+      "properties": {
+        "notificationId": {
+          "type": "string",
+          "description": "Unique notification document identifier.",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "description": "Associated order number.",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "backendOrderId": {
+          "type": "integer",
+          "description": "Numeric order ID."
+        },
+        "customerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the recipient customer or 'unlinked'.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Customer email address.",
+          "minLength": 5,
+          "maxLength": 180
+        },
+        "projectTitle": {
+          "type": "string",
+          "description": "Document project title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "fromStage": {
+          "type": "string",
+          "description": "Previous document stage (e.g. In Progress).",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "toStage": {
+          "type": "string",
+          "description": "New document stage (e.g. Ready).",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "description": "Canonical order status.",
+          "enum": [
+            "APPLIED",
+            "ELIGIBILITY_REJECTED",
+            "PENDING_PAYMENT",
+            "PAID",
+            "IN_PROGRESS",
+            "PDF_UPLOADED",
+            "UNDER_REVIEW",
+            "REVISION_REQUIRED",
+            "APPROVED",
+            "DELIVERED",
+            "CANCELLED",
+            "REFUND_PENDING",
+            "REFUNDED"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "description": "Notification text displayed in Customer Dashboard.",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "isRead": {
+          "type": "boolean",
+          "description": "Whether the customer has dismissed or read the notification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when notification was created."
+        }
+      },
+      "required": [
+        "notificationId",
+        "orderNumber",
+        "backendOrderId",
+        "customerUid",
+        "customerEmail",
+        "projectTitle",
+        "fromStage",
+        "toStage",
+        "status",
+        "message",
+        "isRead",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator directory for role verification.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified administrator email.",
+          "minLength": 5,
+          "maxLength": 180
+        },
+        "role": {
+          "type": "string",
+          "description": "Fixed admin role.",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin entry was created."
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/order_statuses/{orderNumber}": {
+      "schema": {
+        "$ref": "#/entities/OrderStatusRecord"
+      },
+      "description": "Real-time order milestone documents keyed by orderNumber for customer and admin listeners."
+    },
+    "/admin_notifications/{notificationId}": {
+      "schema": {
+        "$ref": "#/entities/AdminNotification"
+      },
+      "description": "Real-time new-order and payment alerts pushed to the administrator console."
+    },
+    "/customer_notifications/{notificationId}": {
+      "schema": {
+        "$ref": "#/entities/CustomerNotification"
+      },
+      "description": "Real-time status change alerts (e.g. In Progress to Ready) pushed to customers."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Administrator registry used by security rules for RBAC."
+    }
+  }
+}

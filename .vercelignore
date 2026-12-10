@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+coverage/
+data/
+storage_private/
+.playwright-cli/
+.aistudio/
+.git/
+*.log
+.env
+.env.*
+!.env.example
+DRAFT_firestore.rules
