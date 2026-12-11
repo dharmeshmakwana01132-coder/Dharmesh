@@ -13,9 +13,9 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: #060914;
-    color: #f1f5f9;
-    color-scheme: dark;
+    background-color: #f8fafc;
+    color: #0f172a;
+    color-scheme: light;
     scroll-behavior: smooth;
   }
 

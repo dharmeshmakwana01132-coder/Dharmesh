@@ -47,6 +47,7 @@ interface DraftState {
   enrollmentNumber: string;
   referenceOrderNumber: string;
   projectTitle: string;
+  projectLanguage: 'English' | 'Gujarati';
   instructions: string;
   deadlineDate: string;
   targetPages: string;
@@ -76,6 +77,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
   const [eligibleAcademicOrders, setEligibleAcademicOrders] = useState<EligibleAcademicOrder[]>([]);
   const [loadingEligible, setLoadingEligible] = useState(false);
   const [projectTitle, setProjectTitle] = useState('');
+  const [projectLanguage, setProjectLanguage] = useState<'English' | 'Gujarati'>('English');
   const [instructions, setInstructions] = useState('');
   const [deadlineDate, setDeadlineDate] = useState('');
   const [targetPages, setTargetPages] = useState('15');
@@ -156,6 +158,12 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
             setCustomerEmail(req.customer_email || user.email || '');
             setEnrollmentNumber(req.enrollment_number || '');
             setProjectTitle(req.project_title || '');
+            const existingLang = req.custom_fields?.project_language;
+            setProjectLanguage(
+              existingLang === 'Gujarati' || String(req.instructions || '').includes('Gujarati')
+                ? 'Gujarati'
+                : 'English',
+            );
             setInstructions(req.instructions || '');
             setDeadlineDate(req.deadline_date || '');
             setTargetPages(String(req.target_pages || 15));
@@ -182,6 +190,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
           setEnrollmentNumber(savedDraft.enrollmentNumber || '');
           setReferenceOrderNumber(savedDraft.referenceOrderNumber || '');
           setProjectTitle(savedDraft.projectTitle || '');
+          setProjectLanguage(savedDraft.projectLanguage || 'English');
           setInstructions(savedDraft.instructions || '');
           setDeadlineDate(savedDraft.deadlineDate || '');
           setTargetPages(savedDraft.targetPages || '15');
@@ -193,6 +202,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
           setEnrollmentNumber('');
           setReferenceOrderNumber('');
           setProjectTitle('');
+          setProjectLanguage('English');
           setInstructions('');
           setDeadlineDate('');
           setTargetPages('15');
@@ -261,6 +271,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
       enrollmentNumber,
       referenceOrderNumber,
       projectTitle,
+      projectLanguage,
       instructions,
       deadlineDate,
       targetPages,
@@ -275,6 +286,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
     enrollmentNumber,
     referenceOrderNumber,
     projectTitle,
+    projectLanguage,
     instructions,
     deadlineDate,
     targetPages,
@@ -386,11 +398,17 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
         formData.append('referenceOrderNumber', referenceOrderNumber.trim());
       }
       formData.append('projectTitle', projectTitle.trim());
-      formData.append('instructions', instructions.trim());
+      formData.append(
+        'instructions',
+        instructions.trim() || `Project Language: ${projectLanguage}`,
+      );
       formData.append('deadlineDate', deadlineDate);
       formData.append('targetPages', targetPages);
       formData.append('citationStyle', citationStyle);
-      formData.append('customFieldsJson', JSON.stringify(customFields));
+      formData.append(
+        'customFieldsJson',
+        JSON.stringify({ ...customFields, project_language: projectLanguage }),
+      );
       if (editOrderId && removedAttachmentIds.length > 0) {
         formData.append('removeAttachmentIdsJson', JSON.stringify(removedAttachmentIds));
       }
@@ -456,7 +474,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="h-96 animate-pulse rounded-xl border border-slate-800 bg-[#0B1022]" />
+        <div className="h-96 animate-pulse rounded-xl border border-slate-200 bg-white" />
       </div>
     );
   }
@@ -464,25 +482,25 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
   if (lockedOrderNumber) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-300">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-amber-200 bg-amber-50 text-amber-700">
           <Lock className="h-5 w-5" aria-hidden="true" />
         </div>
-        <h1 className="mt-4 font-display text-2xl font-bold text-white">Requirements Locked</h1>
-        <p className="mt-2 text-sm text-slate-300">
-          Order <span className="font-mono text-indigo-300">{lockedOrderNumber}</span> can no longer be edited directly because it has moved past the application and pre-payment stage.
+        <h1 className="mt-4 font-display text-2xl font-bold text-slate-900">Requirements Locked</h1>
+        <p className="mt-2 text-sm text-slate-600">
+          Order <span className="font-mono text-blue-700">{lockedOrderNumber}</span> can no longer be edited directly because it has moved past the application and pre-payment stage.
         </p>
         <div className="mt-6 flex justify-center gap-3">
           <button
             type="button"
             onClick={() => onNavigate(`/track/${lockedOrderNumber}`)}
-            className="rounded-lg bg-indigo-500 px-4 py-2.5 text-xs font-semibold text-white"
+            className="rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-800"
           >
             Track Order
           </button>
           <button
             type="button"
             onClick={() => onNavigate('/dashboard')}
-            className="rounded-lg border border-slate-700 px-4 py-2.5 text-xs font-medium text-slate-200"
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
           >
             Customer Dashboard
           </button>
@@ -494,12 +512,12 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
   if (error || !product) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <h1 className="font-display text-2xl font-bold text-white">Service Unavailable</h1>
-        <p className="mt-2 text-sm text-slate-400">{error || 'Requested service does not exist.'}</p>
+        <h1 className="font-display text-2xl font-bold text-slate-900">Service Unavailable</h1>
+        <p className="mt-2 text-sm text-slate-600">{error || 'Requested service does not exist.'}</p>
         <button
           type="button"
           onClick={() => onNavigate('/marketplace')}
-          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-indigo-500 px-4 py-2.5 text-xs font-semibold text-white"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-800"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to Marketplace</span>
@@ -511,30 +529,30 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
   if (product.category_under_maintenance) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-300">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-amber-200 bg-amber-50 text-amber-700">
           <AlertTriangle className="h-5 w-5" aria-hidden="true" />
         </div>
-        <p className="mt-4 font-mono text-xs uppercase tracking-wider text-amber-300">
+        <p className="mt-4 font-mono text-xs uppercase tracking-wider text-amber-700">
           {product.category_name} · Under Maintenance
         </p>
-        <h1 className="mt-2 font-display text-2xl font-bold text-white">
+        <h1 className="mt-2 font-display text-2xl font-bold text-slate-900">
           {product.title} is Currently Under Maintenance
         </h1>
-        <p className="mt-2 text-sm text-slate-300">
+        <p className="mt-2 text-sm text-slate-600">
           Only <strong>Academic Project Reports</strong> and free <strong>Edit Document</strong> requests (for paid and received Academic Project Reports) are currently open for orders.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <button
             type="button"
             onClick={() => onNavigate('/services/academic-project-report')}
-            className="rounded-lg bg-indigo-500 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-400"
+            className="rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-800"
           >
             Order Academic Project Report
           </button>
           <button
             type="button"
             onClick={() => onNavigate('/marketplace')}
-            className="rounded-lg border border-slate-700 px-4 py-2.5 text-xs font-medium text-slate-200 hover:border-slate-500"
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
           >
             Back to Marketplace
           </button>
@@ -550,7 +568,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
         onClick={() =>
           editOrderId ? onNavigate(`/checkout/${editOrderId}`) : onNavigate('/marketplace')
         }
-        className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white transition-colors"
+        className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         <span>{editOrderId ? 'Back to Checkout' : 'Back to Marketplace'}</span>
@@ -560,8 +578,8 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
         {/* Left Sticky Service Summary */}
         <div className="min-w-0 lg:col-span-5">
           <div className="lg:sticky lg:top-24 space-y-6">
-            <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0B1022]">
-              <div className="min-h-[220px] sm:min-h-[245px] sm:aspect-[4/3] w-full bg-[#101730]">
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+              <div className="min-h-[220px] sm:min-h-[245px] sm:aspect-[4/3] w-full border-b border-slate-200 bg-slate-100">
                 <ServiceImage
                   slug={product.slug}
                   title={product.title}
@@ -576,41 +594,41 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                 />
               </div>
               <div className="p-4 sm:p-6">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                   <span>{product.category_name}</span>
-                  <span aria-hidden="true">·</span>
+                  <span aria-hidden="true" className="text-slate-300">·</span>
                   <span className="tabular-nums">{product.turnaround_days} days delivery</span>
                 </div>
-                <h1 className="mt-2 font-display text-xl sm:text-2xl font-bold text-white">
+                <h1 className="mt-2 font-display text-xl sm:text-2xl font-bold text-slate-900">
                   {product.title}
                 </h1>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   {product.description}
                 </p>
 
-                <div className="mt-5 flex flex-wrap items-baseline justify-between gap-3 border-t border-slate-800 pt-5">
+                <div className="mt-5 flex flex-wrap items-baseline justify-between gap-3 border-t border-slate-200 pt-5">
                   <div>
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-slate-500">
                       {isFreeService ? 'Service Fee (Paid & Received Reports Only)' : 'Fixed Service Fee'}
                     </span>
-                    <div className={`font-mono text-2xl font-bold tabular-nums ${isFreeService ? 'text-emerald-300' : 'text-white'}`}>
+                    <div className={`font-mono text-2xl font-bold tabular-nums ${isFreeService ? 'text-emerald-700' : 'text-slate-900'}`}>
                       {isFreeService ? 'Free (₹0 · No Charges)' : formatPriceDisplay(product.price_inr)}
                     </div>
                   </div>
-                  <div className="text-left sm:text-right text-xs text-slate-400">
+                  <div className="text-left sm:text-right text-xs text-slate-500">
                     <div className="tabular-nums">Up to {product.revision_limit} revisions</div>
                     <div>{isFreeService ? 'Manual owner approval' : 'Eligibility review before payment'}</div>
                   </div>
                 </div>
 
-                <div className="mt-5 border-t border-slate-800 pt-5">
-                  <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <div className="mt-5 border-t border-slate-200 pt-5">
+                  <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Included Deliverables
                   </h2>
                   <ul className="mt-3 space-y-2">
                     {product.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-slate-200">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" aria-hidden="true" />
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -623,18 +641,18 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
 
         {/* Right Custom Order Requirements Form / Order Summary */}
         <div className="min-w-0 lg:col-span-7">
-          <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-4 sm:p-8">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-8">
             {/* Step Progress Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-5">
               <div className="min-w-0">
-                <p className="font-mono text-xs uppercase tracking-wider text-indigo-300">
+                <p className="font-mono text-xs uppercase tracking-wider text-blue-700">
                   {step === 'form'
                     ? 'Step 1 of 2 · Mandatory Requirements'
                     : isFreeService
                       ? 'Step 2 of 2 · Review Free Edit Summary'
                       : 'Step 2 of 2 · Review Application Summary'}
                 </p>
-                <h2 className="mt-1 font-display text-lg sm:text-xl font-bold text-white">
+                <h2 className="mt-1 font-display text-lg sm:text-xl font-bold text-slate-900">
                   {editOrderId
                     ? 'Edit Application Requirements (Pre-Payment)'
                     : step === 'form'
@@ -644,14 +662,14 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                         : 'Review Application Before Submitting'}
                 </h2>
               </div>
-              <div className={`font-mono text-sm font-semibold tabular-nums shrink-0 ${isFreeService ? 'text-emerald-300' : 'text-white'}`}>
+              <div className={`font-mono text-sm font-semibold tabular-nums shrink-0 ${isFreeService ? 'text-emerald-700' : 'text-slate-900'}`}>
                 {formatPriceDisplay(product.price_inr)}
               </div>
             </div>
 
             {!user && (
-              <div className="mt-5 flex flex-col gap-3 rounded-lg border border-indigo-500/30 bg-indigo-500/10 p-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-indigo-100">
+              <div className="mt-5 flex flex-col gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-blue-900">
                   Your form entries stay saved while you sign in or register to submit your application.
                 </p>
                 <div className="flex items-center gap-2 shrink-0">
@@ -661,7 +679,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                       e.preventDefault();
                       onNavigate(`/login?redirect=${encodeURIComponent(`/services/${product.slug}`)}`);
                     }}
-                    className="rounded-md bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap"
+                    className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 whitespace-nowrap"
                   >
                     Sign In
                   </a>
@@ -671,7 +689,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                       e.preventDefault();
                       onNavigate(`/register?redirect=${encodeURIComponent(`/services/${product.slug}`)}`);
                     }}
-                    className="rounded-md border border-indigo-400/40 px-3 py-1.5 text-xs font-medium text-indigo-200 whitespace-nowrap"
+                    className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap"
                   >
                     Register
                   </a>
@@ -682,20 +700,20 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
             {step === 'form' ? (
               <form onSubmit={handleReviewSummary} noValidate className="mt-6 space-y-6">
                 {/* Mandatory Customer Information Section */}
-                <div className="rounded-lg border border-slate-800 bg-[#070B18] p-4 sm:p-5 space-y-4">
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-4">
                   <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-blue-700">
                       Mandatory Customer Information
                     </h3>
-                    <p className="mt-0.5 text-xs text-slate-400">
+                    <p className="mt-0.5 text-xs text-slate-600">
                       Your order number is generated from your email so you can track progress and download approved PDFs directly using your email.
                     </p>
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="customer-full-name" className="block text-xs font-medium text-slate-200">
-                        Full Name <span className="text-rose-400">*</span>
+                      <label htmlFor="customer-full-name" className="block text-xs font-medium text-slate-700">
+                        Full Name <span className="text-rose-600">*</span>
                       </label>
                       <input
                         id="customer-full-name"
@@ -706,13 +724,13 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                         value={customerFullName}
                         onChange={(e) => setCustomerFullName(e.target.value)}
                         placeholder="e.g. Aarav Sharma"
-                        className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="customer-email" className="block text-xs font-medium text-slate-200">
-                        Email Address <span className="text-rose-400">*</span>
+                      <label htmlFor="customer-email" className="block text-xs font-medium text-slate-700">
+                        Email Address <span className="text-rose-600">*</span>
                       </label>
                       <input
                         id="customer-email"
@@ -721,15 +739,15 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                         value={customerEmail}
                         onChange={(e) => setCustomerEmail(e.target.value)}
                         placeholder="you@domain.com"
-                        className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                       />
                     </div>
                   </div>
 
                   {(academicOrder || editDocOrder) && (
                     <div>
-                      <label htmlFor="enrollment-number" className="block text-xs font-medium text-slate-200">
-                        Student Enrollment Number {academicOrder && <span className="text-rose-400">*</span>}
+                      <label htmlFor="enrollment-number" className="block text-xs font-medium text-slate-700">
+                        Student Enrollment Number {academicOrder && <span className="text-rose-600">*</span>}
                       </label>
                       <input
                         id="enrollment-number"
@@ -739,9 +757,9 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                         value={enrollmentNumber}
                         onChange={(e) => setEnrollmentNumber(e.target.value)}
                         placeholder="e.g. 21BCE1048 / ENR-2026-0412"
-                        className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 font-mono text-sm text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                       />
-                      <p className="mt-1 text-[11px] text-slate-400">
+                      <p className="mt-1 text-[11px] text-slate-500">
                         {academicOrder
                           ? 'Compulsory for Academic Project Reports so your university cover page and certificate match official records.'
                           : 'Auto-filled from your delivered Academic Project Report order.'}
@@ -750,28 +768,28 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                   )}
 
                   {editDocOrder && (
-                    <div className="border-t border-slate-800 pt-4 space-y-2">
-                      <label htmlFor="edit-reference-order" className="block text-xs font-medium text-slate-200">
-                        Paid &amp; Received Academic Project Report Order <span className="text-rose-400">*</span>
+                    <div className="border-t border-slate-200 pt-4 space-y-2">
+                      <label htmlFor="edit-reference-order" className="block text-xs font-medium text-slate-700">
+                        Paid &amp; Received Academic Project Report Order <span className="text-rose-600">*</span>
                       </label>
                       {!user ? (
-                        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-100">
+                        <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
                           Sign in to your account to verify your paid and received Academic Project Report and unlock free document edits (₹0).
                         </div>
                       ) : loadingEligible ? (
-                        <div className="h-10 animate-pulse rounded-lg border border-slate-800 bg-[#060914]" />
+                        <div className="h-10 animate-pulse rounded-lg border border-slate-200 bg-white" />
                       ) : eligibleAcademicOrders.length === 0 ? (
-                        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3.5 text-xs text-amber-100 space-y-2">
-                          <p className="font-semibold text-white">
+                        <div className="rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 space-y-2">
+                          <p className="font-semibold text-amber-950">
                             No Paid &amp; Received Academic Project Report Found
                           </p>
-                          <p className="text-amber-100/85">
+                          <p className="text-amber-800">
                             Free Edit Document is exclusively for customers who have already paid for and received an Academic Project Report. Once your Academic Project Report is approved and delivered, it will appear here automatically.
                           </p>
                           <button
                             type="button"
                             onClick={() => onNavigate('/services/academic-project-report')}
-                            className="inline-flex items-center gap-1.5 rounded-md bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-400"
+                            className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
                           >
                             <span>Order Academic Project Report</span>
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -798,7 +816,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                                 }
                               }
                             }}
-                            className="mt-1 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 font-mono text-sm text-white focus:border-emerald-400 focus:outline-none"
+                            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
                           >
                             {eligibleAcademicOrders.map((ord) => (
                               <option key={ord.id} value={ord.order_number}>
@@ -806,7 +824,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                               </option>
                             ))}
                           </select>
-                          <p className="text-[11px] text-emerald-300">
+                          <p className="text-[11px] text-emerald-700">
                             Verified paid &amp; received report selected. This edit request is completely free (₹0 · No Charges).
                           </p>
                         </>
@@ -817,8 +835,8 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
 
                 {/* Core Project Details */}
                 <div>
-                  <label htmlFor="project-title" className="block text-xs font-medium text-slate-300">
-                    Document / Project Title <span className="text-rose-400">*</span>
+                  <label htmlFor="project-title" className="block text-xs font-medium text-slate-700">
+                    Document / Project Title <span className="text-rose-600">*</span>
                   </label>
                   <input
                     id="project-title"
@@ -828,13 +846,13 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                     value={projectTitle}
                     onChange={(e) => setProjectTitle(e.target.value)}
                     placeholder="e.g. Autonomous Warehouse Routing Capstone Report"
-                    className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                   />
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
-                    <label htmlFor="target-pages" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="target-pages" className="block text-xs font-medium text-slate-700">
                       Approx. Target Pages
                     </label>
                     <input
@@ -844,18 +862,18 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                       max={400}
                       value={targetPages}
                       onChange={(e) => setTargetPages(e.target.value)}
-                      className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white tabular-nums focus:border-indigo-400 focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 tabular-nums focus:border-slate-900 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label htmlFor="citation-style" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="citation-style" className="block text-xs font-medium text-slate-700">
                       Formatting / Citation
                     </label>
                     <select
                       id="citation-style"
                       value={citationStyle}
                       onChange={(e) => setCitationStyle(e.target.value)}
-                      className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
                     >
                       <option value="IEEE">IEEE</option>
                       <option value="APA 7th">APA 7th</option>
@@ -866,7 +884,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="deadline-date" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="deadline-date" className="block text-xs font-medium text-slate-700">
                       Preferred Deadline
                     </label>
                     <input
@@ -874,7 +892,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                       type="date"
                       value={deadlineDate}
                       onChange={(e) => setDeadlineDate(e.target.value)}
-                      className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -884,8 +902,8 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                   <div key={field.key}>
                     {field.type === 'radio' ? (
                       <fieldset>
-                        <legend className="block text-xs font-medium text-slate-300">
-                          {field.label} {field.required && <span className="text-rose-400">*</span>}
+                        <legend className="block text-xs font-medium text-slate-700">
+                          {field.label} {field.required && <span className="text-rose-600">*</span>}
                         </legend>
                         <div className="mt-2 grid gap-2 sm:grid-cols-3">
                           {(field.options || []).map((opt) => {
@@ -897,8 +915,8 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                                 htmlFor={inputId}
                                 className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border px-3 py-2.5 text-xs transition-colors ${
                                   selected
-                                    ? 'border-indigo-400 bg-indigo-500/15 text-white font-medium'
-                                    : 'border-slate-700 bg-[#060914] text-slate-300 hover:border-slate-600'
+                                    ? 'border-slate-900 bg-slate-100 text-slate-900 font-medium'
+                                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                                 }`}
                               >
                                 <input
@@ -911,7 +929,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                                   onChange={() =>
                                     setCustomFields((prev) => ({ ...prev, [field.key]: opt }))
                                   }
-                                  className="accent-indigo-500"
+                                  className="accent-slate-900"
                                 />
                                 <span>{opt}</span>
                               </label>
@@ -923,9 +941,9 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                       <>
                         <label
                           htmlFor={`custom-${field.key}`}
-                          className="block text-xs font-medium text-slate-300"
+                          className="block text-xs font-medium text-slate-700"
                         >
-                          {field.label} {field.required && <span className="text-rose-400">*</span>}
+                          {field.label} {field.required && <span className="text-rose-600">*</span>}
                         </label>
                         {field.type === 'textarea' ? (
                           <textarea
@@ -937,7 +955,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                               setCustomFields((prev) => ({ ...prev, [field.key]: e.target.value }))
                             }
                             placeholder={field.placeholder || ''}
-                            className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
+                            className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                           />
                         ) : field.type === 'select' ? (
                           <select
@@ -947,7 +965,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                             onChange={(e) =>
                               setCustomFields((prev) => ({ ...prev, [field.key]: e.target.value }))
                             }
-                            className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                            className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
                           >
                             {(field.options || []).map((opt) => (
                               <option key={opt} value={opt}>
@@ -971,7 +989,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                               setCustomFields((prev) => ({ ...prev, [field.key]: e.target.value }))
                             }
                             placeholder={field.placeholder || ''}
-                            className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
+                            className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                           />
                         )}
                       </>
@@ -980,36 +998,60 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                 ))}
 
                 <div>
-                  <label htmlFor="instructions" className="block text-xs font-medium text-slate-300">
-                    Detailed Instructions &amp; Scope <span className="text-slate-400">(Optional)</span>
+                  <label id="project-language-label" className="block text-xs font-medium text-slate-700">
+                    Project Language <span className="text-rose-600">*</span>
                   </label>
-                  <textarea
-                    id="instructions"
-                    rows={5}
-                    maxLength={6000}
-                    value={instructions}
-                    onChange={(e) => setInstructions(e.target.value)}
-                    placeholder="Optional: describe section structure, data points, visual style, or anything our specialist should follow."
-                    className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
-                  />
+                  <div
+                    role="radiogroup"
+                    aria-labelledby="project-language-label"
+                    className="mt-2 grid grid-cols-2 gap-3"
+                  >
+                    {(['English', 'Gujarati'] as const).map((lang) => {
+                      const selected = projectLanguage === lang;
+                      return (
+                        <button
+                          key={lang}
+                          type="button"
+                          role="radio"
+                          aria-checked={selected}
+                          onClick={() => setProjectLanguage(lang)}
+                          className={`flex min-h-[44px] items-center justify-between rounded-lg border px-4 py-2.5 text-sm transition-colors ${
+                            selected
+                              ? 'border-slate-900 bg-slate-100 font-semibold text-slate-900'
+                              : 'border-slate-300 bg-white font-medium text-slate-700 hover:border-slate-400 hover:bg-slate-50'
+                          }`}
+                        >
+                          <span>{lang === 'Gujarati' ? 'Gujarati (ગુજરાતી)' : 'English'}</span>
+                          <span
+                            className={`flex h-4 w-4 items-center justify-center rounded-full border ${
+                              selected ? 'border-slate-900 bg-slate-900' : 'border-slate-300 bg-white'
+                            }`}
+                            aria-hidden="true"
+                          >
+                            {selected && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 {/* Reference Document Uploader */}
                 <div>
-                  <label htmlFor="ref-files" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="ref-files" className="block text-xs font-medium text-slate-700">
                     Reference Documents (Optional · {totalAttachmentCount}/{limits.maxFiles} files · PDF, DOCX, DOC, JPG, PNG)
                   </label>
-                  <div className="mt-1.5 rounded-lg border border-dashed border-slate-700 bg-[#060914] p-4">
+                  <div className="mt-1.5 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4">
                     <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-                      <div className="flex items-center gap-2.5 text-xs text-slate-400">
-                        <FileUp className="h-4 w-4 text-indigo-300 shrink-0" aria-hidden="true" />
+                      <div className="flex items-center gap-2.5 text-xs text-slate-600">
+                        <FileUp className="h-4 w-4 text-blue-700 shrink-0" aria-hidden="true" />
                         <span>
                           Stored privately with SHA-256 verification (max {limits.maxFileSizeMb} MB/file).
                         </span>
                       </div>
                       <label
                         htmlFor="ref-files"
-                        className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-md border border-slate-700 bg-[#0D1328] px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-indigo-400 hover:text-white whitespace-nowrap"
+                        className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap"
                       >
                         Choose Files
                       </label>
@@ -1024,11 +1066,11 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                     </div>
 
                     {(activeExistingAttachments.length > 0 || attachments.length > 0) && (
-                      <ul className="mt-3 space-y-2 border-t border-slate-800 pt-3">
+                      <ul className="mt-3 space-y-2 border-t border-slate-200 pt-3">
                         {activeExistingAttachments.map((att) => (
                           <li
                             key={`existing-${att.id}`}
-                            className="flex items-center justify-between gap-2 text-xs text-slate-200"
+                            className="flex items-center justify-between gap-2 text-xs text-slate-700"
                           >
                             <span className="min-w-0 truncate">
                               {att.original_filename}{' '}
@@ -1040,7 +1082,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                               type="button"
                               onClick={() => removeExistingAttachment(att.id)}
                               aria-label={`Remove ${att.original_filename}`}
-                              className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded text-slate-400 hover:text-rose-400 -mr-1.5"
+                              className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded text-slate-400 hover:text-rose-600 -mr-1.5"
                             >
                               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
@@ -1049,7 +1091,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                         {attachments.map((file, idx) => (
                           <li
                             key={`${file.name}-${idx}`}
-                            className="flex items-center justify-between gap-2 text-xs text-slate-200"
+                            className="flex items-center justify-between gap-2 text-xs text-slate-700"
                           >
                             <span className="min-w-0 truncate">
                               {file.name}{' '}
@@ -1061,7 +1103,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                               type="button"
                               onClick={() => removeNewAttachment(idx)}
                               aria-label={`Remove ${file.name}`}
-                              className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded text-slate-400 hover:text-rose-400 -mr-1.5"
+                              className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded text-slate-400 hover:text-rose-600 -mr-1.5"
                             >
                               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
@@ -1073,14 +1115,14 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                 </div>
 
                 {submitError && (
-                  <div role="alert" className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+                  <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">
                     {submitError}
                   </div>
                 )}
 
-                <div className="flex flex-col gap-3 border-t border-slate-800 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-2 text-xs text-slate-400">
-                    <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                <div className="flex flex-col gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-2 text-xs text-slate-500">
+                    <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
                     <span>
                       {isFreeService
                         ? 'Free (₹0 · No Charges) for verified paid & received Academic Project Reports.'
@@ -1090,7 +1132,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                   <button
                     type="submit"
                     disabled={editDocOrder && (!user || loadingEligible || eligibleAcademicOrders.length === 0)}
-                    className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 px-6 py-3 text-sm font-semibold text-white hover:opacity-95 transition-opacity disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
+                    className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800 transition-colors disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
                   >
                     <span>{isFreeService ? 'Review Free Edit Summary' : 'Review Application'}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1100,9 +1142,9 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
             ) : (
               /* Step 2: Complete Pre-Payment Order Summary */
               <div className="mt-6 space-y-6">
-                <div className="rounded-lg border border-slate-800 bg-[#070B18] p-4 sm:p-5 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-blue-700">
                       Customer &amp; Requirement Summary
                     </h3>
                     <button
@@ -1111,7 +1153,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                         setSubmitError('');
                         setStep('form');
                       }}
-                      className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-indigo-300 hover:text-white"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-blue-700 hover:text-blue-800"
                     >
                       <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Back to Edit Requirements</span>
@@ -1120,46 +1162,46 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
 
                   <dl className="grid gap-3 text-xs sm:grid-cols-2">
                     <div className="min-w-0">
-                      <dt className="text-slate-400">Full Name</dt>
-                      <dd className="mt-0.5 font-medium text-white break-words">{customerFullName}</dd>
+                      <dt className="text-slate-500">Full Name</dt>
+                      <dd className="mt-0.5 font-medium text-slate-900 break-words">{customerFullName}</dd>
                     </div>
                     <div className="min-w-0">
-                      <dt className="text-slate-400">Email Address</dt>
-                      <dd className="mt-0.5 font-medium text-white break-all">{customerEmail}</dd>
+                      <dt className="text-slate-500">Email Address</dt>
+                      <dd className="mt-0.5 font-medium text-slate-900 break-all">{customerEmail}</dd>
                     </div>
                     {(academicOrder || (editDocOrder && enrollmentNumber)) && (
                       <div className="min-w-0">
-                        <dt className="text-slate-400">Student Enrollment Number</dt>
-                        <dd className="mt-0.5 font-mono font-semibold text-indigo-300 break-all">
+                        <dt className="text-slate-500">Student Enrollment Number</dt>
+                        <dd className="mt-0.5 font-mono font-semibold text-blue-700 break-all">
                           {enrollmentNumber}
                         </dd>
                       </div>
                     )}
                     {editDocOrder && referenceOrderNumber && (
                       <div className="min-w-0">
-                        <dt className="text-slate-400">Original Academic Project Report</dt>
-                        <dd className="mt-0.5 font-mono font-semibold text-emerald-300 break-all">
+                        <dt className="text-slate-500">Original Academic Project Report</dt>
+                        <dd className="mt-0.5 font-mono font-semibold text-emerald-700 break-all">
                           {referenceOrderNumber}
                         </dd>
                       </div>
                     )}
                     <div className="min-w-0">
-                      <dt className="text-slate-400">Selected Service</dt>
-                      <dd className="mt-0.5 font-medium text-white break-words">{product.title}</dd>
+                      <dt className="text-slate-500">Selected Service</dt>
+                      <dd className="mt-0.5 font-medium text-slate-900 break-words">{product.title}</dd>
                     </div>
                     <div className="min-w-0">
-                      <dt className="text-slate-400">Document / Project Title</dt>
-                      <dd className="mt-0.5 font-medium text-white break-words">{projectTitle}</dd>
+                      <dt className="text-slate-500">Document / Project Title</dt>
+                      <dd className="mt-0.5 font-medium text-slate-900 break-words">{projectTitle}</dd>
                     </div>
                     <div className="min-w-0">
-                      <dt className="text-slate-400">Target Pages / Formatting</dt>
-                      <dd className="mt-0.5 text-slate-200 tabular-nums">
+                      <dt className="text-slate-500">Target Pages / Formatting</dt>
+                      <dd className="mt-0.5 text-slate-700 tabular-nums">
                         {targetPages} pages · {citationStyle}
                       </dd>
                     </div>
                     <div className="min-w-0">
-                      <dt className="text-slate-400">Preferred Deadline</dt>
-                      <dd className="mt-0.5 font-mono text-slate-200">
+                      <dt className="text-slate-500">Preferred Deadline</dt>
+                      <dd className="mt-0.5 font-mono text-slate-700">
                         {deadlineDate || `Standard (${product.turnaround_days} days)`}
                       </dd>
                     </div>
@@ -1168,22 +1210,22 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                       if (!val) return null;
                       return (
                         <div key={field.key} className="min-w-0 sm:col-span-2">
-                          <dt className="text-slate-400">{field.label}</dt>
-                          <dd className="mt-0.5 text-slate-100 whitespace-pre-wrap break-words">{val}</dd>
+                          <dt className="text-slate-500">{field.label}</dt>
+                          <dd className="mt-0.5 text-slate-800 whitespace-pre-wrap break-words">{val}</dd>
                         </div>
                       );
                     })}
                     <div className="min-w-0 sm:col-span-2">
-                      <dt className="text-slate-400">Detailed Instructions</dt>
-                      <dd className="mt-1 whitespace-pre-wrap break-words rounded-md border border-slate-800 bg-[#060914] p-3 text-slate-200">
-                        {instructions.trim() || 'None provided'}
+                      <dt className="text-slate-500">Project Language</dt>
+                      <dd className="mt-1 rounded-md border border-slate-200 bg-white px-3 py-2 font-medium text-slate-900">
+                        {projectLanguage === 'Gujarati' ? 'Gujarati (ગુજરાતી)' : 'English'}
                       </dd>
                     </div>
                     <div className="min-w-0 sm:col-span-2">
-                      <dt className="text-slate-400">
+                      <dt className="text-slate-500">
                         Reference Files ({totalAttachmentCount})
                       </dt>
-                      <dd className="mt-1 text-slate-200 break-all">
+                      <dd className="mt-1 text-slate-700 break-all">
                         {totalAttachmentCount === 0
                           ? 'None attached'
                           : [
@@ -1196,26 +1238,26 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                 </div>
 
                 {/* Estimated Fee Summary (No Payment Collected Upfront) */}
-                <div className="rounded-lg border border-indigo-500/30 bg-[#0F152D] p-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-4 flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="text-xs text-slate-300">
+                    <div className="text-xs font-medium text-slate-800">
                       {isFreeService
                         ? 'Final Payable Total (Free — No Charges)'
                         : 'Service Fee (Collected Only After Eligibility Approval)'}
                     </div>
-                    <div className="text-[11px] text-slate-400">
+                    <div className="text-[11px] text-slate-600">
                       {isFreeService
                         ? 'Eligible Edit Document requests require zero payment and queue immediately.'
                         : 'No payment is taken now. Once the storefront owner approves you as eligible, payment will be requested.'}
                     </div>
                   </div>
-                  <div className={`font-mono text-2xl font-bold tabular-nums shrink-0 ${isFreeService ? 'text-emerald-300' : 'text-white'}`}>
+                  <div className={`font-mono text-2xl font-bold tabular-nums shrink-0 ${isFreeService ? 'text-emerald-700' : 'text-slate-900'}`}>
                     {formatPriceDisplay(product.price_inr)}
                   </div>
                 </div>
 
                 {submitError && (
-                  <div role="alert" className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
+                  <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">
                     {submitError}
                   </div>
                 )}
@@ -1228,7 +1270,7 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                       setSubmitError('');
                       setStep('form');
                     }}
-                    className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-slate-700 px-5 py-3 text-xs font-semibold text-slate-200 hover:border-indigo-400 hover:text-white disabled:opacity-50"
+                    className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-slate-900 disabled:opacity-50"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                     <span>Back to Edit Requirements</span>
@@ -1238,10 +1280,10 @@ export function ProductDetailPage({ slug, editOrderId, onNavigate }: ProductDeta
                     type="button"
                     disabled={submitting}
                     onClick={handleConfirmOrder}
-                    className={`inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg px-6 py-3 text-center text-sm font-semibold text-white hover:opacity-95 disabled:opacity-50 ${
+                    className={`inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg px-6 py-3 text-center text-sm font-semibold text-white transition-colors disabled:opacity-50 ${
                       isFreeService
-                        ? 'bg-emerald-600 hover:bg-emerald-500'
-                        : 'bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500'
+                        ? 'bg-emerald-600 hover:bg-emerald-700'
+                        : 'bg-slate-900 hover:bg-slate-800'
                     }`}
                   >
                     <span>

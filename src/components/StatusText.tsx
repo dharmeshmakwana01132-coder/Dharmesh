@@ -10,11 +10,11 @@ import {
 import { ORDER_STATUS_META, type OrderStatus } from '../shared/orderLogic';
 
 const TONE_CLASS: Record<string, string> = {
-  success: 'text-emerald-400',
-  info: 'text-indigo-300',
-  warning: 'text-amber-300',
-  danger: 'text-rose-400',
-  neutral: 'text-slate-400',
+  success: 'text-emerald-700',
+  info: 'text-blue-700',
+  warning: 'text-amber-700',
+  danger: 'text-rose-700',
+  neutral: 'text-slate-600',
 };
 
 export function StatusText({ status, showCode = false }: { status: OrderStatus; showCode?: boolean }) {

@@ -107,14 +107,14 @@ function AppRouter() {
   };
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[#060914] text-slate-100">
+    <div className="flex min-h-[100dvh] flex-col bg-slate-50 text-slate-900">
       <Navbar currentPath={path} onNavigate={navigate} />
       <main className="min-w-0 flex-1">{renderPage()}</main>
-      <footer className="border-t border-slate-800/80 bg-[#050710]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-8 lg:px-8">
+      <footer className="border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-8 lg:px-8">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="font-display font-semibold text-white">Project Market</span>
-            <span className="text-slate-600">·</span>
+            <span className="font-display font-semibold text-slate-900">Project Market</span>
+            <span className="text-slate-300">·</span>
             <span>Custom PDFs. Made to order.</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -124,7 +124,7 @@ function AppRouter() {
                 e.preventDefault();
                 navigate('/marketplace');
               }}
-              className="py-1 hover:text-white transition-colors"
+              className="py-1 hover:text-slate-900 transition-colors"
             >
               Marketplace
             </a>
@@ -134,7 +134,7 @@ function AppRouter() {
                 e.preventDefault();
                 navigate('/info');
               }}
-              className="py-1 hover:text-white transition-colors"
+              className="py-1 hover:text-slate-900 transition-colors"
             >
               Info
             </a>
@@ -144,7 +144,7 @@ function AppRouter() {
                 e.preventDefault();
                 navigate('/track');
               }}
-              className="py-1 hover:text-white transition-colors"
+              className="py-1 hover:text-slate-900 transition-colors"
             >
               Track Order
             </a>
@@ -154,7 +154,7 @@ function AppRouter() {
                 e.preventDefault();
                 navigate('/support');
               }}
-              className="py-1 hover:text-white transition-colors"
+              className="py-1 hover:text-slate-900 transition-colors"
             >
               Support
             </a>
@@ -164,7 +164,7 @@ function AppRouter() {
                 e.preventDefault();
                 navigate('/terms');
               }}
-              className="py-1 hover:text-white transition-colors"
+              className="py-1 hover:text-slate-900 transition-colors"
             >
               Terms &amp; Conditions
             </a>
@@ -174,7 +174,7 @@ function AppRouter() {
                 e.preventDefault();
                 navigate('/admin');
               }}
-              className="py-1 hover:text-white transition-colors"
+              className="py-1 hover:text-slate-900 transition-colors"
             >
               Owner Console
             </a>

@@ -619,23 +619,23 @@ export function GoogleSheetsSyncPanel({
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold text-white">
+          <h1 className="font-display text-2xl font-bold text-slate-900">
             Google Sheets Orders &amp; Customer Datasheet
           </h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-slate-600">
             Connect your Google account to sync customer profiles, enrollment numbers, and full order requirement details into your spreadsheet.
           </p>
         </div>
 
         {!needsGoogleAuth && googleUser ? (
-          <div className="flex items-center gap-3 rounded-lg border border-slate-800 bg-[#0B1022] px-3.5 py-2 text-xs">
-            <span className="text-slate-300 truncate max-w-[200px]">
-              Google: <strong className="text-white">Connected</strong>
+          <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs">
+            <span className="text-slate-600 truncate max-w-[200px]">
+              Google: <strong className="text-slate-900">Connected</strong>
             </span>
             <button
               type="button"
               onClick={handleDisconnectGoogle}
-              className="text-slate-400 hover:text-white underline"
+              className="text-slate-600 hover:text-slate-900 underline"
             >
               Disconnect
             </button>
@@ -685,24 +685,24 @@ export function GoogleSheetsSyncPanel({
       </div>
 
       {statusError && (
-        <div role="alert" className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-3.5 text-xs text-rose-200">
+        <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-700">
           {statusError}
         </div>
       )}
       {statusSuccess && (
-        <div role="status" className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3.5 text-xs text-emerald-200">
+        <div role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-800">
           {statusSuccess}
         </div>
       )}
 
       {/* Pending Customer / Order Sync Callout */}
       {metadata?.spreadsheetId && !needsGoogleAuth && hasUnsyncedOrders && syncGap && (
-        <div className="flex flex-col gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="font-semibold text-amber-200">
+            <div className="font-semibold text-amber-950">
               {syncGap.missingOrdersCount} New Order(s) &amp; Customer Requirement(s) Ready to Sync
             </div>
-            <p className="mt-1 text-amber-100/80">
+            <p className="mt-1 text-amber-900">
               Orders placed from customer browsers are saved in your database and waiting to be pushed to &ldquo;{metadata.title}&rdquo;.
             </p>
           </div>
@@ -710,7 +710,7 @@ export function GoogleSheetsSyncPanel({
             type="button"
             disabled={busy}
             onClick={() => openExportConfirm('orders_and_customers')}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-400 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-300 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 whitespace-nowrap"
           >
             <UploadCloud className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Sync Orders &amp; Customers Now</span>
@@ -719,26 +719,26 @@ export function GoogleSheetsSyncPanel({
       )}
 
       {metadata?.spreadsheetId && needsGoogleAuth && (orders.length > 0 || customers.length > 0) && (
-        <div className="rounded-xl border border-indigo-500/30 bg-[#0B1022] p-4 text-xs text-slate-300">
-          <strong className="text-white">
+        <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-xs text-blue-900">
+          <strong className="text-blue-950">
             {orders.length} order(s) and {customers.length} customer record(s)
           </strong>{' '}
-          are stored in your Project Market database. Click <strong className="text-white">Sign in with Google</strong> above to authorize this browser session and sync them to &ldquo;{metadata.title}&rdquo;.
+          are stored in your Project Market database. Click <strong className="text-blue-950">Sign in with Google</strong> above to authorize this browser session and sync them to &ldquo;{metadata.title}&rdquo;.
         </div>
       )}
 
       {/* Spreadsheet Connection & Creation Controls */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="min-w-0 rounded-xl border border-slate-800 bg-[#0B1022] p-4 sm:p-5 space-y-4">
-          <div className="flex items-center gap-2 text-indigo-300">
+        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4">
+          <div className="flex items-center gap-2 text-blue-700">
             <FolderPlus className="h-4 w-4" aria-hidden="true" />
-            <h2 className="font-display text-base font-semibold text-white">
+            <h2 className="font-display text-base font-semibold text-slate-900">
               Create New Datasheet
             </h2>
           </div>
-          <p className="text-xs text-slate-400">
-            Creates a Google Spreadsheet with <span className="font-mono text-slate-300">Orders</span> (including requirement form fields) and{' '}
-            <span className="font-mono text-slate-300">Customers</span> tabs.
+          <p className="text-xs text-slate-600">
+            Creates a Google Spreadsheet with <span className="font-mono text-slate-800">Orders</span> (including requirement form fields) and{' '}
+            <span className="font-mono text-slate-800">Customers</span> tabs.
           </p>
           <div className="flex flex-col gap-2 sm:flex-row">
             <label htmlFor="new-gsheet-title" className="sr-only">
@@ -750,7 +750,7 @@ export function GoogleSheetsSyncPanel({
               value={newSheetTitle}
               onChange={(e) => setNewSheetTitle(e.target.value)}
               placeholder="Project Market Orders & Customers"
-              className="flex-1 rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none"
+              className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
             />
             <button
               type="button"
@@ -762,7 +762,7 @@ export function GoogleSheetsSyncPanel({
                   title: newSheetTitle.trim() || 'Project Market Orders & Customers',
                 });
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-500 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-400 disabled:opacity-40 whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-40 whitespace-nowrap"
             >
               <FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Create &amp; Populate</span>
@@ -772,15 +772,15 @@ export function GoogleSheetsSyncPanel({
 
         <form
           onSubmit={handleLoadSheetMetadata}
-          className="min-w-0 rounded-xl border border-slate-800 bg-[#0B1022] p-4 sm:p-5 space-y-4"
+          className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4"
         >
-          <div className="flex items-center gap-2 text-indigo-300">
+          <div className="flex items-center gap-2 text-blue-700">
             <TableProperties className="h-4 w-4" aria-hidden="true" />
-            <h2 className="font-display text-base font-semibold text-white">
+            <h2 className="font-display text-base font-semibold text-slate-900">
               Connect Existing Google Spreadsheet
             </h2>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             Paste a Google Sheets URL or Spreadsheet ID to load its tabs, push customer/order records, or receive rows.
           </p>
           <div className="flex flex-col gap-2 sm:flex-row">
@@ -793,12 +793,12 @@ export function GoogleSheetsSyncPanel({
               value={spreadsheetInput}
               onChange={(e) => setSpreadsheetInput(e.target.value)}
               placeholder="https://docs.google.com/spreadsheets/d/... or Spreadsheet ID"
-              className="flex-1 rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 font-mono text-xs text-white focus:border-indigo-400 focus:outline-none"
+              className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
             />
             <button
               type="submit"
               disabled={busy || needsGoogleAuth}
-              className="rounded-lg border border-slate-700 bg-[#060914] px-4 py-2 text-xs font-semibold text-white hover:border-indigo-400 disabled:opacity-40 whitespace-nowrap"
+              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 whitespace-nowrap"
             >
               Load Tabs
             </button>
@@ -811,23 +811,23 @@ export function GoogleSheetsSyncPanel({
         <div
           className={`rounded-xl border p-5 space-y-4 ${
             autoSyncEnabled && autoSyncAuthorized && !needsGoogleAuth
-              ? 'border-emerald-500/40 bg-emerald-500/5'
-              : 'border-indigo-500/30 bg-[#0B1022]'
+              ? 'border-emerald-200 bg-emerald-50/50'
+              : 'border-slate-200 bg-white'
           }`}
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-display text-base font-semibold text-white">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h2 className="font-display text-base font-semibold text-slate-900">
                   Auto-Sync New Registered Users
                 </h2>
                 <span
-                  className={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold ${
+                  className={`font-mono text-[11px] font-semibold ${
                     autoSyncEnabled && autoSyncAuthorized && !needsGoogleAuth
-                      ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                      ? 'text-emerald-700'
                       : autoSyncEnabled
-                        ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
-                        : 'border-slate-700 bg-[#060914] text-slate-400'
+                        ? 'text-amber-700'
+                        : 'text-slate-500'
                   }`}
                 >
                   {autoSyncBusy
@@ -841,17 +841,17 @@ export function GoogleSheetsSyncPanel({
                           : 'Paused'}
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-slate-600">
                 Automatically appends every newly registered customer (Name, Email, Phone, Organization, Registration Date) to the{' '}
-                <span className="font-mono text-slate-200">{customersSheetName || 'Customers'}</span> tab without duplicates.
+                <span className="font-mono text-slate-800">{customersSheetName || 'Customers'}</span> tab without duplicates.
               </p>
               {lastCustomersSyncedAt && (
-                <p className="mt-1 text-[11px] text-slate-400">
+                <p className="mt-1 text-[11px] text-slate-500">
                   Last customer auto-sync: {new Date(lastCustomersSyncedAt).toLocaleString('en-IN')}
                 </p>
               )}
               {lastAutoSyncMsg && (
-                <p className="mt-1 text-[11px] text-emerald-300">{lastAutoSyncMsg}</p>
+                <p className="mt-1 text-[11px] font-medium text-emerald-700">{lastAutoSyncMsg}</p>
               )}
             </div>
 
@@ -861,7 +861,7 @@ export function GoogleSheetsSyncPanel({
                   type="button"
                   disabled={busy || autoSyncBusy}
                   onClick={handlePauseAutoSync}
-                  className="rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-rose-400 hover:text-white disabled:opacity-40"
+                  className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-rose-300 hover:text-rose-700 disabled:opacity-40"
                 >
                   Pause Auto-Sync
                 </button>
@@ -870,7 +870,7 @@ export function GoogleSheetsSyncPanel({
                   type="button"
                   disabled={busy || autoSyncBusy || needsGoogleAuth}
                   onClick={openEnableAutoSyncConfirm}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400 disabled:opacity-40 whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-40 whitespace-nowrap"
                 >
                   <UploadCloud className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
@@ -881,9 +881,9 @@ export function GoogleSheetsSyncPanel({
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end border-t border-slate-800/80 pt-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end border-t border-slate-200 pt-3">
             <div className="sm:w-64">
-              <label htmlFor="customers-tab-input" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="customers-tab-input" className="block text-xs font-medium text-slate-700">
                 Customers Sheet Tab Name
               </label>
               <input
@@ -892,11 +892,11 @@ export function GoogleSheetsSyncPanel({
                 value={customersSheetName}
                 onChange={(e) => setCustomersSheetName(e.target.value)}
                 placeholder="Customers"
-                className="mt-1 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-1.5 font-mono text-xs text-white focus:border-indigo-400 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
               />
             </div>
             {customerSyncGap && customerSyncGap.missingCustomersCount > 0 && !needsGoogleAuth && (
-              <div className="text-xs text-amber-200">
+              <div className="text-xs text-amber-800">
                 <strong className="font-mono">{customerSyncGap.missingCustomersCount}</strong> new customer account(s) not yet in &ldquo;{customersSheetName || 'Customers'}&rdquo; tab.
               </div>
             )}
@@ -906,13 +906,13 @@ export function GoogleSheetsSyncPanel({
 
       {/* Active Sheet Export, Append & Read Controls */}
       {metadata?.spreadsheetId && (
-        <div className="rounded-xl border border-indigo-500/30 bg-[#0B1022] p-5 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
             <div className="min-w-0">
-              <div className="text-xs text-indigo-300 font-mono break-all">{metadata.spreadsheetId}</div>
-              <h2 className="font-display text-lg font-bold text-white break-words">{metadata.title}</h2>
+              <div className="text-xs font-semibold text-blue-700 font-mono break-all">{metadata.spreadsheetId}</div>
+              <h2 className="font-display text-lg font-bold text-slate-900 break-words">{metadata.title}</h2>
               {lastSyncedAt && (
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-slate-500">
                   Last synced: {new Date(lastSyncedAt).toLocaleString('en-IN')}
                 </p>
               )}
@@ -922,7 +922,7 @@ export function GoogleSheetsSyncPanel({
                 href={sanitizeExternalHttpsUrl(metadata.spreadsheetUrl, ['google.com'])}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-slate-700 px-3 py-1.5 text-xs font-medium text-indigo-200 hover:border-indigo-400"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-blue-700 hover:bg-slate-50"
               >
                 <span>Open in Google Sheets</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -932,14 +932,14 @@ export function GoogleSheetsSyncPanel({
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 items-end">
             <div className="min-w-0 lg:col-span-3">
-              <label htmlFor="gsheet-tab-select" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="gsheet-tab-select" className="block text-xs font-medium text-slate-700">
                 Target Sheet Tab
               </label>
               <select
                 id="gsheet-tab-select"
                 value={selectedSheetName}
                 onChange={(e) => setSelectedSheetName(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-xs text-white"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
               >
                 {metadata.sheets.map((tab) => (
                   <option key={tab} value={tab}>
@@ -950,14 +950,14 @@ export function GoogleSheetsSyncPanel({
             </div>
 
             <div className="min-w-0 lg:col-span-4">
-              <label htmlFor="gsheet-dataset-select" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="gsheet-dataset-select" className="block text-xs font-medium text-slate-700">
                 Export Mode
               </label>
               <select
                 id="gsheet-dataset-select"
                 value={exportDataset}
                 onChange={(e) => setExportDataset(e.target.value as ExportDatasetMode)}
-                className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-xs text-white"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
               >
                 <option value="orders_and_customers">
                   Sync Orders ({orders.length}) + Customers ({customers.length})
@@ -981,7 +981,7 @@ export function GoogleSheetsSyncPanel({
               type="button"
               disabled={busy || needsGoogleAuth || !selectedSheetName}
               onClick={() => openExportConfirm()}
-              className="lg:col-span-3 inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2 text-xs font-semibold text-white hover:opacity-95 disabled:opacity-40 whitespace-nowrap"
+              className="lg:col-span-3 inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-40 whitespace-nowrap"
             >
               <UploadCloud className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
@@ -999,7 +999,7 @@ export function GoogleSheetsSyncPanel({
               type="button"
               disabled={busy || needsGoogleAuth || !selectedSheetName}
               onClick={handleReceiveRows}
-              className="lg:col-span-2 inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-indigo-400 disabled:opacity-40 whitespace-nowrap"
+              className="lg:col-span-2 inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 whitespace-nowrap"
             >
               <RefreshCw className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Receive Rows</span>
@@ -1010,21 +1010,21 @@ export function GoogleSheetsSyncPanel({
 
       {/* Received Google Sheet Rows Preview */}
       {sheetTable && (
-        <div className="rounded-xl border border-slate-800 bg-[#0B1022] overflow-hidden">
-          <div className="border-b border-slate-800 px-5 py-3.5 flex items-center justify-between">
-            <h3 className="font-display text-sm font-semibold text-white">
+        <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+          <div className="border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
+            <h3 className="font-display text-sm font-semibold text-slate-900">
               Received Sheet Data ({sheetTable.rows.length} rows)
             </h3>
-            <span className="font-mono text-xs text-slate-400">{selectedSheetName}</span>
+            <span className="font-mono text-xs text-slate-500">{selectedSheetName}</span>
           </div>
           {sheetTable.headers.length === 0 ? (
-            <div className="p-6 text-center text-xs text-slate-400">
+            <div className="p-6 text-center text-xs text-slate-500">
               This sheet tab is currently empty. Click &ldquo;Sync Orders &amp; Customers&rdquo; to populate customer and order records.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-800 bg-[#0F1631] text-slate-400">
+                <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
                   <tr>
                     {sheetTable.headers.map((h, i) => (
                       <th key={`${h}-${i}`} className="px-3.5 py-2.5 whitespace-nowrap">
@@ -1033,11 +1033,11 @@ export function GoogleSheetsSyncPanel({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/70">
+                <tbody className="divide-y divide-slate-200">
                   {sheetTable.rows.map((row, rIdx) => (
-                    <tr key={rIdx} className="hover:bg-slate-900/40">
+                    <tr key={rIdx} className="hover:bg-slate-50">
                       {row.map((cell, cIdx) => (
-                        <td key={cIdx} className="px-3.5 py-2.5 text-slate-200 max-w-[260px] truncate">
+                        <td key={cIdx} className="px-3.5 py-2.5 text-slate-700 max-w-[260px] truncate">
                           {cell || '—'}
                         </td>
                       ))}
@@ -1056,13 +1056,13 @@ export function GoogleSheetsSyncPanel({
           role="dialog"
           aria-modal="true"
           aria-labelledby="gsheet-confirm-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4"
         >
-          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl border border-slate-700 bg-[#0B1022] p-4 sm:p-6 space-y-4">
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-6 space-y-4">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
               <div className="min-w-0">
-                <h2 id="gsheet-confirm-title" className="font-display text-lg font-bold text-white">
+                <h2 id="gsheet-confirm-title" className="font-display text-lg font-bold text-slate-900">
                   {confirmModal.type === 'create'
                     ? 'Confirm New Google Spreadsheet'
                     : confirmModal.type === 'enable_auto_sync'
@@ -1075,7 +1075,7 @@ export function GoogleSheetsSyncPanel({
                             ? 'Confirm Append New Orders'
                             : 'Confirm Google Sheet Update'}
                 </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-300 break-words">
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 break-words">
                   {confirmModal.type === 'create'
                     ? `Create a new Google Spreadsheet named "${confirmModal.title}" in your Google account, export ${orders.length} order(s) and ${customers.length} customer record(s), and automatically sync future newly registered users into the "Customers" tab?`
                     : confirmModal.type === 'enable_auto_sync'
@@ -1097,12 +1097,12 @@ export function GoogleSheetsSyncPanel({
               </div>
             </div>
 
-            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 border-t border-slate-800 pt-4">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 border-t border-slate-200 pt-4">
               <button
                 type="button"
                 disabled={busy}
                 onClick={() => setConfirmModal(null)}
-                className="min-h-[42px] w-full sm:w-auto rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 hover:text-white"
+                className="min-h-[42px] w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
                 Cancel
               </button>
@@ -1110,7 +1110,7 @@ export function GoogleSheetsSyncPanel({
                 type="button"
                 disabled={busy}
                 onClick={executeConfirmedAction}
-                className="min-h-[42px] w-full sm:w-auto rounded-lg bg-indigo-500 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-400 disabled:opacity-50"
+                className="min-h-[42px] w-full sm:w-auto rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
               >
                 {busy ? 'Syncing...' : 'Confirm & Sync'}
               </button>

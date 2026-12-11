@@ -35,15 +35,15 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#060914] px-4 text-slate-100">
-          <div className="w-full max-w-lg rounded-xl border border-rose-500/40 bg-[#0B1022] p-6 sm:p-8 space-y-4">
+        <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 text-slate-900">
+          <div className="w-full max-w-lg rounded-xl border border-rose-200 bg-white p-6 sm:p-8 shadow-sm space-y-4">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" aria-hidden="true" />
               <div>
-                <h1 className="font-display text-lg font-bold text-white">
+                <h1 className="font-display text-lg font-bold text-slate-900">
                   Application Error
                 </h1>
-                <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
                   {this.state.message}
                 </p>
               </div>
@@ -54,7 +54,7 @@ export class ErrorBoundary extends React.Component<
                 this.setState({ hasError: false, message: '' });
                 window.location.reload();
               }}
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-500 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-400"
+              className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Reload Workspace</span>

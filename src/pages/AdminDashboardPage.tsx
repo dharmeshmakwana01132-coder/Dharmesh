@@ -961,7 +961,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
   if (authLoading) {
     return (
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <div className="h-64 animate-pulse rounded-xl border border-slate-800 bg-[#0B1022]" />
+        <div className="h-64 animate-pulse rounded-xl border border-slate-200 bg-white" />
       </div>
     );
   }
@@ -970,26 +970,26 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
   if (!user || !isOwnerUser) {
     return (
       <div className="mx-auto max-w-md px-4 py-8 sm:py-14">
-        <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-5 sm:p-8">
-          <div className="flex items-center gap-2 text-indigo-300">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-8">
+          <div className="flex items-center gap-2 text-blue-700">
             <Shield className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <h1 className="font-display text-2xl font-bold text-white">
+            <h1 className="font-display text-2xl font-bold text-slate-900">
               {adminNeedsSetup ? 'Claim Storefront Owner Account' : 'Owner Admin Sign In'}
             </h1>
           </div>
-          <p className="mt-2 text-sm text-slate-400 break-words">
+          <p className="mt-2 text-sm text-slate-600 break-words">
             {adminNeedsSetup
               ? 'First-run setup: create the sole storefront owner account to manage manual PDF fulfilment, pricing, and approvals.'
               : 'Restricted exclusively to the authorized Project Market storefront owner.'}
           </p>
 
           {user && !isOwnerUser && (
-            <div className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200 break-words">
+            <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 break-words">
               Currently signed in as customer ({user.email}). Only the authorized storefront owner can access the Owner Console. Sign out to continue.
               <button
                 type="button"
                 onClick={logout}
-                className="ml-2 underline font-semibold text-white"
+                className="ml-2 underline font-semibold text-amber-950"
               >
                 Sign out
               </button>
@@ -999,7 +999,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
           <form onSubmit={handleAdminAuth} className="mt-6 space-y-4">
             {adminNeedsSetup && (
               <div>
-                <label htmlFor="admin-fullname" className="block text-xs font-medium text-slate-300">
+                <label htmlFor="admin-fullname" className="block text-xs font-medium text-slate-700">
                   Owner Name
                 </label>
                 <input
@@ -1008,12 +1008,12 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                   required
                   value={authFullName}
                   onChange={(e) => setAuthFullName(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                 />
               </div>
             )}
             <div>
-              <label htmlFor="admin-email" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="admin-email" className="block text-xs font-medium text-slate-700">
                 Administrator Email
               </label>
               <input
@@ -1023,11 +1023,11 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                 value={authEmail}
                 onChange={(e) => setAuthEmail(e.target.value)}
                 placeholder="Enter owner email"
-                className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="admin-password" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="admin-password" className="block text-xs font-medium text-slate-700">
                 {adminNeedsSetup ? 'Create Owner Password (min 8 chars)' : 'Owner Password'}
               </label>
               <input
@@ -1037,12 +1037,12 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                 minLength={8}
                 value={authPassword}
                 onChange={(e) => setAuthPassword(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
               />
             </div>
 
             {authError && (
-              <div role="alert" className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
+              <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
                 {authError}
               </div>
             )}
@@ -1050,7 +1050,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
             <button
               type="submit"
               disabled={authSubmitting}
-              className="min-h-[44px] w-full rounded-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 px-4 py-2.5 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-50"
+              className="min-h-[44px] w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:opacity-50"
             >
               {authSubmitting
                 ? 'Authenticating...'
@@ -1080,22 +1080,22 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
       <div className="grid gap-6 lg:gap-8 lg:grid-cols-12">
         {/* Sidebar on Desktop / Horizontal Swipeable Nav Strip on Mobile & Tablet */}
         <aside className="min-w-0 lg:col-span-3">
-          <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-3 sm:p-4 space-y-2.5">
-            <div className="border-b border-slate-800 px-1 sm:px-2 pb-3">
+          <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4 space-y-2.5 shadow-xs">
+            <div className="border-b border-slate-200 px-1 sm:px-2 pb-3">
               <div className="flex items-center justify-between gap-2">
-                <div className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                <div className="text-xs font-semibold uppercase tracking-wider text-blue-700">
                   Owner Console
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-300">
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-700">
                   <Bell className="h-3 w-3" aria-hidden="true" />
                   <span>{unreadAdminNotifications.length}</span>
                 </span>
               </div>
-              <div className="mt-0.5 text-sm font-semibold text-white truncate">
+              <div className="mt-0.5 text-sm font-semibold text-slate-900 truncate">
                 Storefront Owner
               </div>
-              <div className="text-xs text-slate-400">Verified Owner Session</div>
-              <div className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] text-emerald-300">
+              <div className="text-xs text-slate-500">Verified Owner Session</div>
+              <div className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700">
                 <Radio className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>
                   {firestoreListening
@@ -1118,8 +1118,8 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                     onClick={() => setSection(item.id)}
                     className={`flex shrink-0 lg:w-full min-h-[40px] items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors whitespace-nowrap ${
                       active
-                        ? 'bg-indigo-500 text-white'
-                        : 'text-slate-300 hover:bg-slate-900 hover:text-white'
+                        ? 'bg-slate-900 text-white'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -1129,7 +1129,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
               })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 border-t border-slate-800 pt-2 lg:block lg:space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-2 lg:block lg:space-y-1.5">
               {isAuthReady && (!isVerifiedFirebaseUser || !isFirebaseAdmin) && (
                 <button
                   type="button"
@@ -1155,7 +1155,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                         setBannerError(err?.message || 'Google admin sign-in cancelled.'),
                       );
                   }}
-                  className="flex flex-1 lg:w-full min-h-[40px] items-center justify-center gap-2 rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-3 py-2 text-xs font-medium text-indigo-200 hover:bg-indigo-500/20 disabled:opacity-50"
+                  className="flex flex-1 lg:w-full min-h-[40px] items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-medium text-blue-800 hover:bg-blue-100 disabled:opacity-50"
                 >
                   <span>
                     {signingInGoogle ? 'Connecting...' : 'Enable Google Firestore Sync'}
@@ -1169,7 +1169,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                   await logout();
                   onNavigate('/');
                 }}
-                className="flex lg:w-full min-h-[40px] items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-400 hover:bg-slate-900 hover:text-white"
+                className="flex lg:w-full min-h-[40px] items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               >
                 <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Sign Out</span>
@@ -1183,11 +1183,11 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
           {unreadAdminNotifications.length > 0 && (
             <section
               aria-label="Live order and user notifications"
-              className="rounded-xl border border-indigo-500/50 bg-indigo-500/10 p-4 space-y-3"
+              className="rounded-xl border border-blue-200 bg-blue-50 p-4 space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-200">
-                  <Bell className="h-4 w-4 text-indigo-300" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-900">
+                  <Bell className="h-4 w-4 text-blue-700" aria-hidden="true" />
                   <span>Live Order &amp; User Alerts ({unreadAdminNotifications.length})</span>
                 </div>
               </div>
@@ -1196,23 +1196,23 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                   <div
                     key={notif.id}
                     role="status"
-                    className="flex flex-col gap-3 rounded-lg border border-indigo-500/30 bg-[#0B1022] p-3 text-xs sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-3 rounded-lg border border-blue-200 bg-white p-3 text-xs sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2 font-semibold text-white">
-                        <span className="font-mono text-indigo-300">{notif.orderNumber}</span>
+                      <div className="flex flex-wrap items-center gap-2 font-semibold text-slate-900">
+                        <span className="font-mono text-blue-700">{notif.orderNumber}</span>
                         <span>· {notif.customerName}</span>
                         {notif.type === 'new_user' ? (
-                          <span className="rounded border border-sky-500/40 bg-sky-500/10 px-1.5 py-0.5 text-[10px] font-mono text-sky-300">
+                          <span className="font-mono text-[11px] font-semibold text-blue-700">
                             New User
                           </span>
                         ) : (
-                          <span className="font-mono text-emerald-300">
+                          <span className="font-mono font-semibold text-emerald-700">
                             {formatAmountDisplayFromPaise(notif.amountPaise)}
                           </span>
                         )}
                       </div>
-                      <p className="text-slate-300">{notif.message}</p>
+                      <p className="text-slate-600">{notif.message}</p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       {notif.backendOrderId > 0 ? (
@@ -1222,7 +1222,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                             setSection('orders');
                             void openAdminOrder(notif.backendOrderId, true);
                           }}
-                          className="rounded-md bg-indigo-500 px-3 py-1.5 font-semibold text-white hover:bg-indigo-400"
+                          className="rounded-md bg-slate-900 px-3 py-1.5 font-semibold text-white hover:bg-slate-800"
                         >
                           Inspect Order
                         </button>
@@ -1230,7 +1230,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                         <button
                           type="button"
                           onClick={() => setSection('customers')}
-                          className="rounded-md bg-indigo-500 px-3 py-1.5 font-semibold text-white hover:bg-indigo-400"
+                          className="rounded-md bg-slate-900 px-3 py-1.5 font-semibold text-white hover:bg-slate-800"
                         >
                           View Customers
                         </button>
@@ -1239,7 +1239,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                         type="button"
                         aria-label="Mark notification read"
                         onClick={() => handleDismissAdminNotif(notif)}
-                        className="inline-flex items-center gap-1 rounded-md border border-slate-700 px-2.5 py-1.5 text-slate-300 hover:text-white"
+                        className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-slate-700 hover:bg-slate-50 hover:text-slate-900"
                       >
                         <X className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Mark Read</span>
@@ -1252,53 +1252,53 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
           )}
 
           {bannerError && (
-            <div role="alert" className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-3.5 text-xs text-rose-200">
+            <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-700">
               {bannerError}
             </div>
           )}
           {bannerSuccess && (
-            <div role="status" className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3.5 text-xs text-emerald-200">
+            <div role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-800">
               {bannerSuccess}
             </div>
           )}
 
           {section === 'overview' && (
             <div className="space-y-6">
-              <h1 className="font-display text-2xl font-bold text-white">Storefront Overview</h1>
+              <h1 className="font-display text-2xl font-bold text-slate-900">Storefront Overview</h1>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-5">
-                  <div className="text-xs text-slate-400">Verified Revenue (INR)</div>
-                  <div className="mt-2 font-mono text-2xl font-bold text-white tabular-nums">
+                <div className="rounded-xl border border-slate-200 bg-white p-5">
+                  <div className="text-xs font-medium text-slate-500">Verified Revenue (INR)</div>
+                  <div className="mt-2 font-mono text-2xl font-bold text-slate-900 tabular-nums">
                     {formatINRFromPaise(stats?.totalRevenuePaise || 0)}
                   </div>
                 </div>
-                <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-5">
-                  <div className="text-xs text-slate-400">Paid &amp; Active Orders</div>
-                  <div className="mt-2 font-mono text-2xl font-bold text-white tabular-nums">
+                <div className="rounded-xl border border-slate-200 bg-white p-5">
+                  <div className="text-xs font-medium text-slate-500">Paid &amp; Active Orders</div>
+                  <div className="mt-2 font-mono text-2xl font-bold text-slate-900 tabular-nums">
                     {stats?.paidOrdersCount || 0}
                   </div>
                 </div>
-                <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-5">
-                  <div className="text-xs text-slate-400">Registered Customers</div>
-                  <div className="mt-2 font-mono text-2xl font-bold text-white tabular-nums">
+                <div className="rounded-xl border border-slate-200 bg-white p-5">
+                  <div className="text-xs font-medium text-slate-500">Registered Customers</div>
+                  <div className="mt-2 font-mono text-2xl font-bold text-slate-900 tabular-nums">
                     {stats?.customersCount || 0}
                   </div>
                 </div>
-                <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-5">
-                  <div className="text-xs text-slate-400">Approved Downloads</div>
-                  <div className="mt-2 font-mono text-2xl font-bold text-white tabular-nums">
+                <div className="rounded-xl border border-slate-200 bg-white p-5">
+                  <div className="text-xs font-medium text-slate-500">Approved Downloads</div>
+                  <div className="mt-2 font-mono text-2xl font-bold text-slate-900 tabular-nums">
                     {stats?.totalDownloadsCount || 0}
                   </div>
                 </div>
               </div>
 
               {(stats?.byStatus?.APPLIED || 0) > 0 && (
-                <div className="flex flex-col gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="space-y-1">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-amber-200">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-amber-900">
                       Eligibility Approval Needed ({stats.byStatus.APPLIED})
                     </div>
-                    <p className="text-xs text-amber-100/90">
+                    <p className="text-xs text-amber-800">
                       {stats.byStatus.APPLIED} customer application(s) are waiting for your eligibility approval before payment is requested.
                     </p>
                   </div>
@@ -1308,29 +1308,29 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                       setStatusFilter('APPLIED');
                       setSection('orders');
                     }}
-                    className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-lg bg-amber-400 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-300"
+                    className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
                   >
                     Review Applications
                   </button>
                 </div>
               )}
 
-              <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-4 sm:p-6">
+              <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
                 <div className="flex items-center justify-between">
-                  <h2 className="font-display text-base font-semibold text-white">
+                  <h2 className="font-display text-base font-semibold text-slate-900">
                     Recent Fulfilment Queue
                   </h2>
                   <button
                     type="button"
                     onClick={() => setSection('orders')}
-                    className="text-xs font-medium text-indigo-300 hover:text-indigo-200"
+                    className="text-xs font-medium text-blue-700 hover:text-blue-800"
                   >
                     Manage all orders
                   </button>
                 </div>
                 <div className="mt-4 overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="border-b border-slate-800 text-slate-400">
+                    <thead className="border-b border-slate-200 text-slate-500">
                       <tr>
                         <th className="py-2 pr-3">Order</th>
                         <th className="py-2 pr-3">Customer</th>
@@ -1339,10 +1339,10 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                         <th className="py-2 text-right">Amount</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60">
+                    <tbody className="divide-y divide-slate-200">
                       {orders.slice(0, 6).map((o) => (
-                        <tr key={o.id} className="hover:bg-slate-900/40">
-                          <td className="py-2.5 pr-3 font-mono text-indigo-300">
+                        <tr key={o.id} className="hover:bg-slate-50">
+                          <td className="py-2.5 pr-3 font-mono font-semibold text-blue-700">
                             <button
                               type="button"
                               onClick={() => {
@@ -1354,12 +1354,12 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                               {o.order_number}
                             </button>
                           </td>
-                          <td className="py-2.5 pr-3 text-slate-200">{o.customer_name}</td>
-                          <td className="py-2.5 pr-3 text-slate-300">{o.product_snapshot_title}</td>
+                          <td className="py-2.5 pr-3 text-slate-700">{o.customer_name}</td>
+                          <td className="py-2.5 pr-3 text-slate-600">{o.product_snapshot_title}</td>
                           <td className="py-2.5 pr-3">
                             <StatusText status={o.status} />
                           </td>
-                          <td className="py-2.5 text-right font-mono text-white tabular-nums">
+                          <td className="py-2.5 text-right font-mono font-semibold text-slate-900 tabular-nums">
                             {formatINRFromPaise(o.amount_paise)}
                           </td>
                         </tr>
@@ -1374,7 +1374,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
           {section === 'orders' && (
             <div className="space-y-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <h1 className="font-display text-2xl font-bold text-white">
+                <h1 className="font-display text-2xl font-bold text-slate-900">
                   Orders &amp; Manual Fulfilment
                 </h1>
                 <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
@@ -1382,7 +1382,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                     <button
                       type="button"
                       onClick={() => setStatusFilter('APPLIED')}
-                      className="min-h-[40px] rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-500/20 whitespace-nowrap"
+                      className="min-h-[40px] rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-100 whitespace-nowrap"
                     >
                       Pending Eligibility ({stats.byStatus.APPLIED})
                     </button>
@@ -1391,7 +1391,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                     aria-label="Filter orders by status"
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="min-h-[40px] w-full sm:w-auto rounded-lg border border-slate-700 bg-[#0B1022] px-3 py-2 text-xs text-white"
+                    className="min-h-[40px] w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
                   >
                     <option value="ALL">All Statuses</option>
                     {ORDER_STATUSES.map((st) => (
@@ -1406,14 +1406,14 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                     value={orderSearch}
                     onChange={(e) => setOrderSearch(e.target.value)}
                     placeholder="Order #, email, title..."
-                    className="min-h-[40px] w-full sm:w-56 rounded-lg border border-slate-700 bg-[#0B1022] px-3 py-2 text-xs text-white placeholder:text-slate-500"
+                    className="min-h-[40px] w-full sm:w-56 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0B1022]">
+              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-800 bg-[#0F1631] text-slate-400">
+                  <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
                     <tr>
                       <th className="px-3 py-3">Order #</th>
                       <th className="px-3 py-3">Customer</th>
@@ -1424,43 +1424,43 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                       <th className="px-3 py-3 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70">
+                  <tbody className="divide-y divide-slate-200">
                     {orders.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
+                        <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
                           No orders match the current filter.
                         </td>
                       </tr>
                     ) : (
                       orders.map((ord) => (
-                        <tr key={ord.id} className="hover:bg-slate-900/40">
-                          <td className="px-3 py-3 font-mono text-indigo-300 whitespace-nowrap">
+                        <tr key={ord.id} className="hover:bg-slate-50">
+                          <td className="px-3 py-3 font-mono font-semibold text-blue-700 whitespace-nowrap">
                             {ord.order_number}
                           </td>
                           <td className="px-3 py-3 max-w-[160px]">
-                            <div className="font-medium text-white truncate">{ord.customer_name}</div>
-                            <div className="text-[11px] text-slate-400 truncate">{ord.customer_email}</div>
+                            <div className="font-medium text-slate-900 truncate">{ord.customer_name}</div>
+                            <div className="text-[11px] text-slate-500 truncate">{ord.customer_email}</div>
                           </td>
                           <td className="px-3 py-3 max-w-[170px]">
-                            <div className="text-slate-200 truncate">{ord.product_snapshot_title}</div>
-                            <div className="text-[11px] text-slate-400 truncate">
+                            <div className="text-slate-800 truncate">{ord.product_snapshot_title}</div>
+                            <div className="text-[11px] text-slate-500 truncate">
                               {ord.project_title}
                             </div>
                           </td>
                           <td className="px-3 py-3 whitespace-nowrap">
                             <StatusText status={ord.status} />
                           </td>
-                          <td className="px-3 py-3 text-right font-mono text-white tabular-nums whitespace-nowrap">
+                          <td className="px-3 py-3 text-right font-mono font-semibold text-slate-900 tabular-nums whitespace-nowrap">
                             {formatINRFromPaise(ord.amount_paise)}
                           </td>
-                          <td className="px-3 py-3 text-right font-mono text-slate-300 tabular-nums whitespace-nowrap">
+                          <td className="px-3 py-3 text-right font-mono text-slate-600 tabular-nums whitespace-nowrap">
                             v{ord.version_count || 0}
                           </td>
                           <td className="px-3 py-3 text-right whitespace-nowrap">
                             <button
                               type="button"
                               onClick={() => openAdminOrder(ord.id)}
-                              className="rounded-md bg-indigo-500/20 border border-indigo-500/40 px-2.5 py-1.5 font-semibold text-indigo-200 hover:bg-indigo-500/30"
+                              className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 hover:text-slate-900"
                             >
                               Manage
                             </button>
@@ -1473,14 +1473,14 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
               </div>
 
               {selectedOrder && (
-                <div className="rounded-xl border border-indigo-500/40 bg-[#0B1022] p-4 sm:p-6 space-y-6">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between border-b border-slate-800 pb-4">
+                <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6 space-y-6">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between border-b border-slate-200 pb-4">
                     <div className="min-w-0">
-                      <div className="font-mono text-xs text-indigo-300 break-all">
+                      <div className="font-mono text-xs font-semibold text-blue-700 break-all">
                         {selectedOrder.order.order_number} · {selectedOrder.order.customer_name} (
                         {selectedOrder.order.customer_email})
                       </div>
-                      <h2 className="mt-1 font-display text-xl font-bold text-white break-words">
+                      <h2 className="mt-1 font-display text-xl font-bold text-slate-900 break-words">
                         {selectedOrder.requirements?.project_title ||
                           selectedOrder.order.product_snapshot_title}
                       </h2>
@@ -1490,15 +1490,15 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                       <button
                         type="button"
                         onClick={handleRequestSingleOrderExport}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-indigo-500/40 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-200 hover:bg-indigo-500/20"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                       >
-                        <FileSpreadsheet className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <FileSpreadsheet className="h-3.5 w-3.5 shrink-0 text-blue-700" aria-hidden="true" />
                         <span>Export to Google Sheet</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setSelectedOrder(null)}
-                        className="min-h-[38px] px-2 text-xs text-slate-400 hover:text-white"
+                        className="min-h-[38px] px-2 text-xs font-medium text-slate-500 hover:text-slate-900"
                       >
                         Close
                       </button>
@@ -1511,24 +1511,24 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                     <div
                       className={`rounded-xl border p-4 sm:p-5 space-y-3 ${
                         selectedOrder.order.status === 'APPLIED'
-                          ? 'border-amber-500/50 bg-amber-500/10'
-                          : 'border-rose-500/40 bg-rose-500/10'
+                          ? 'border-amber-200 bg-amber-50'
+                          : 'border-rose-200 bg-rose-50'
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <h3 className="font-display text-base font-semibold text-white">
+                          <h3 className="font-display text-base font-semibold text-slate-900">
                             {selectedOrder.order.status === 'APPLIED'
                               ? 'Customer Eligibility Review (Payment Locked)'
                               : 'Application Declined (Not Eligible)'}
                           </h3>
-                          <p className="mt-0.5 text-xs text-slate-200/90">
+                          <p className="mt-0.5 text-xs text-slate-700">
                             {selectedOrder.order.status === 'APPLIED'
                               ? 'Approve this customer as eligible to unlock their Razorpay & UPI payment options and notify them immediately.'
                               : 'You previously marked this application not eligible. You can reconsider and request payment below if appropriate.'}
                           </p>
                         </div>
-                        <span className="font-mono text-sm font-bold text-white tabular-nums">
+                        <span className="font-mono text-sm font-bold text-slate-900 tabular-nums">
                           {formatINRFromPaise(selectedOrder.order.amount_paise)}
                         </span>
                       </div>
@@ -1536,7 +1536,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                       <div>
                         <label
                           htmlFor="admin-eligibility-note"
-                          className="block text-xs text-slate-300"
+                          className="block text-xs font-medium text-slate-700"
                         >
                           Optional Eligibility Message / Reason for Customer
                         </label>
@@ -1547,7 +1547,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                           value={eligibilityNote}
                           onChange={(e) => setEligibilityNote(e.target.value)}
                           placeholder="e.g. Project scope confirmed — please complete payment to begin."
-                          className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
+                          className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                         />
                       </div>
 
@@ -1558,7 +1558,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                           onClick={() =>
                             handleEligibilityDecision(selectedOrder.order.id, 'approve')
                           }
-                          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400 disabled:opacity-50"
+                          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
                         >
                           <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                           <span>
@@ -1577,7 +1577,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                             onClick={() =>
                               handleEligibilityDecision(selectedOrder.order.id, 'reject')
                             }
-                            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-rose-500/50 bg-rose-500/15 px-4 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/25 disabled:opacity-50"
+                            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-rose-300 bg-white px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-50"
                           >
                             <XCircle className="h-4 w-4" aria-hidden="true" />
                             <span>Decline Application</span>
@@ -1590,60 +1590,60 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                   {/* Customer Brief & Reference Files */}
                   <div className="grid gap-6 lg:grid-cols-2">
                     <div className="min-w-0 space-y-3">
-                      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                         Customer &amp; Order Requirements
                       </h3>
-                      <div className="rounded-lg border border-slate-800 bg-[#060914] p-4 text-xs space-y-2.5">
-                        <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-300">
-                          <span className="text-slate-400 shrink-0">Full Name:</span>
-                          <span className="font-medium text-white sm:text-right break-words">
+                      <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs space-y-2.5">
+                        <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-700">
+                          <span className="text-slate-500 shrink-0">Full Name:</span>
+                          <span className="font-medium text-slate-900 sm:text-right break-words">
                             {selectedOrder.requirements?.customer_full_name || selectedOrder.order.customer_name}
                           </span>
                         </div>
-                        <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-300">
-                          <span className="text-slate-400 shrink-0">Email Address:</span>
-                          <span className="text-slate-200 sm:text-right break-all">
+                        <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-700">
+                          <span className="text-slate-500 shrink-0">Email Address:</span>
+                          <span className="text-slate-700 sm:text-right break-all">
                             {selectedOrder.requirements?.customer_email || selectedOrder.order.customer_email}
                           </span>
                         </div>
                         {(selectedOrder.order.category_slug === 'academic-project-reports' ||
                           selectedOrder.requirements?.enrollment_number) && (
-                          <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-300">
-                            <span className="text-slate-400 shrink-0">Student Enrollment #:</span>
-                            <span className="font-mono font-semibold text-indigo-300 sm:text-right break-all">
+                          <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-700">
+                            <span className="text-slate-500 shrink-0">Student Enrollment #:</span>
+                            <span className="font-mono font-semibold text-blue-700 sm:text-right break-all">
                               {selectedOrder.requirements?.enrollment_number || '—'}
                             </span>
                           </div>
                         )}
-                        <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 border-t border-slate-800/70 pt-2 text-slate-300">
-                          <span className="text-slate-400 shrink-0">Pages / Citation:</span>
+                        <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 border-t border-slate-200 pt-2 text-slate-700">
+                          <span className="text-slate-500 shrink-0">Pages / Citation:</span>
                           <span className="font-mono sm:text-right">
                             {selectedOrder.requirements?.target_pages} pages ·{' '}
                             {selectedOrder.requirements?.citation_style}
                           </span>
                         </div>
                         {selectedOrder.requirements?.deadline_date && (
-                          <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-300">
-                            <span className="text-slate-400 shrink-0">Deadline:</span>
+                          <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-700">
+                            <span className="text-slate-500 shrink-0">Deadline:</span>
                             <span className="font-mono sm:text-right">{selectedOrder.requirements.deadline_date}</span>
                           </div>
                         )}
                         {Object.entries(selectedOrder.requirements?.custom_fields || {}).map(
                           ([k, v]) => (
-                            <div key={k} className="border-t border-slate-800/70 pt-2 break-words">
-                              <span className="text-slate-400 capitalize">{k.replace(/_/g, ' ')}: </span>
-                              <span className="text-slate-100">{String(v)}</span>
+                            <div key={k} className="border-t border-slate-200 pt-2 break-words">
+                              <span className="text-slate-500 capitalize">{k.replace(/_/g, ' ')}: </span>
+                              <span className="text-slate-900">{String(v)}</span>
                             </div>
                           ),
                         )}
-                        <div className="border-t border-slate-800/70 pt-2">
-                          <div className="text-slate-400 mb-1">Instructions:</div>
-                          <p className="whitespace-pre-wrap break-words text-slate-200 leading-relaxed">
+                        <div className="border-t border-slate-200 pt-2">
+                          <div className="text-slate-500 mb-1">Instructions:</div>
+                          <p className="whitespace-pre-wrap break-words text-slate-700 leading-relaxed">
                             {selectedOrder.requirements?.instructions?.trim() || 'None provided'}
                           </p>
                         </div>
                         {selectedOrder.order.customer_revision_notes && (
-                          <div className="border-t border-amber-500/30 pt-2 text-amber-200 break-words">
+                          <div className="border-t border-amber-200 pt-2 text-amber-800 break-words">
                             <div className="font-semibold">Customer Revision Notes:</div>
                             <p className="mt-1">{selectedOrder.order.customer_revision_notes}</p>
                           </div>
@@ -1653,7 +1653,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
 
                     <div className="min-w-0 space-y-4">
                       <div>
-                        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                           Reference Attachments ({selectedOrder.attachments?.length || 0})
                         </h3>
                         {selectedOrder.attachments?.length === 0 ? (
@@ -1665,9 +1665,9 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                             {selectedOrder.attachments.map((att: any) => (
                               <li
                                 key={att.id}
-                                className="flex items-center justify-between rounded-lg border border-slate-800 bg-[#060914] px-3 py-2 text-xs"
+                                className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
                               >
-                                <span className="truncate text-slate-200 pr-2">
+                                <span className="truncate text-slate-800 pr-2">
                                   {att.original_filename}{' '}
                                   <span className="font-mono text-slate-500">
                                     ({Math.max(1, Math.round(att.size_bytes / 1024))} KB)
@@ -1681,7 +1681,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                                       att.original_filename,
                                     )
                                   }
-                                  className="text-indigo-300 hover:text-indigo-200 font-medium whitespace-nowrap"
+                                  className="text-blue-700 hover:text-blue-800 font-medium whitespace-nowrap"
                                 >
                                   Download
                                 </button>
@@ -1694,9 +1694,9 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                       {/* Manual Status Transition */}
                       <form
                         onSubmit={handleStatusUpdate}
-                        className="rounded-lg border border-slate-800 bg-[#060914] p-4 space-y-3"
+                        className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-3"
                       >
-                        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                           Update Order Status
                         </h3>
                         <div className="flex flex-col gap-2 sm:flex-row">
@@ -1704,7 +1704,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                             aria-label="Target order status"
                             value={statusTarget}
                             onChange={(e) => setStatusTarget(e.target.value as OrderStatus)}
-                            className="flex-1 rounded-md border border-slate-700 bg-[#0B1022] px-3 py-2 text-xs text-white"
+                            className="flex-1 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
                           >
                             <option value="">Select next status...</option>
                             {getNextAllowedStatuses(selectedOrder.order.status, 'admin').map(
@@ -1718,7 +1718,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                           <button
                             type="submit"
                             disabled={!statusTarget}
-                            className="rounded-md bg-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-950 disabled:opacity-40"
+                            className="rounded-md bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-40"
                           >
                             Apply Status
                           </button>
@@ -1728,20 +1728,20 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                           value={statusNote}
                           onChange={(e) => setStatusNote(e.target.value)}
                           placeholder="Optional internal note for status log..."
-                          className="w-full rounded-md border border-slate-700 bg-[#0B1022] px-3 py-1.5 text-xs text-white"
+                          className="w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                         />
                       </form>
                     </div>
                   </div>
 
                   {/* Manual PDF Upload & Approval Gate */}
-                  <div className="border-t border-slate-800 pt-5 space-y-4">
+                  <div className="border-t border-slate-200 pt-5 space-y-4">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                       <div>
-                        <h3 className="font-display text-base font-semibold text-white">
+                        <h3 className="font-display text-base font-semibold text-slate-900">
                           Manual PDF Upload &amp; Quality Approval
                         </h3>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-slate-600">
                           {isOrderPaidOrBeyond(selectedOrder.order.status)
                             ? 'Upload your manually prepared PDF. Only explicitly approved versions can be downloaded by the customer.'
                             : 'PDF upload activates after eligibility is approved and customer payment is verified.'}
@@ -1755,12 +1755,12 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                           disabled={!isOrderPaidOrBeyond(selectedOrder.order.status)}
                           aria-label="Select manual PDF deliverable"
                           onChange={(e) => setPdfFile(e.target.files?.[0] || null)}
-                          className="w-full min-w-0 max-w-full sm:w-auto text-xs text-slate-300 file:mr-3 file:rounded-md file:border file:border-slate-700 file:bg-[#060914] file:px-3 file:py-2 file:text-xs file:font-medium file:text-white disabled:opacity-45"
+                          className="w-full min-w-0 max-w-full sm:w-auto text-xs text-slate-700 file:mr-3 file:rounded-md file:border file:border-slate-300 file:bg-slate-50 file:px-3 file:py-2 file:text-xs file:font-medium file:text-slate-900 disabled:opacity-45"
                         />
                         <button
                           type="submit"
                           disabled={!pdfFile || uploadingPdf || !isOrderPaidOrBeyond(selectedOrder.order.status)}
-                          className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2 text-xs font-semibold text-white disabled:opacity-40"
+                          className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-40"
                         >
                           <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>{uploadingPdf ? 'Uploading...' : 'Upload PDF Version'}</span>
@@ -1773,27 +1773,27 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                         {selectedOrder.versions.map((ver: any) => (
                           <div
                             key={ver.id}
-                            className="flex flex-col gap-3 rounded-lg border border-slate-800 bg-[#060914] p-4 sm:flex-row sm:items-center sm:justify-between"
+                            className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between"
                           >
                             <div className="text-xs space-y-1">
                               <div className="flex items-center gap-2">
-                                <span className="font-mono font-semibold text-indigo-300">
+                                <span className="font-mono font-semibold text-blue-700">
                                   Version {ver.version_number}
                                 </span>
-                                <span className="text-slate-200">{ver.original_filename}</span>
+                                <span className="text-slate-800">{ver.original_filename}</span>
                                 <span className="font-mono text-slate-500 tabular-nums">
                                   ({Math.max(1, Math.round(ver.size_bytes / 1024))} KB)
                                 </span>
                               </div>
-                              <div className="text-slate-400">
+                              <div className="text-slate-600">
                                 Review Status:{' '}
                                 <span
                                   className={
                                     ver.review_status === 'approved'
-                                      ? 'text-emerald-400 font-semibold'
+                                      ? 'text-emerald-700 font-semibold'
                                       : ver.review_status === 'revision_required'
-                                        ? 'text-amber-300 font-semibold'
-                                        : 'text-indigo-300 font-semibold'
+                                        ? 'text-amber-700 font-semibold'
+                                        : 'text-blue-700 font-semibold'
                                   }
                                 >
                                   {ver.review_status}
@@ -1812,7 +1812,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                                     `v${ver.version_number} · ${ver.original_filename}`,
                                   )
                                 }
-                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-indigo-400"
+                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                               >
                                 <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                                 <span>Preview PDF</span>
@@ -1822,7 +1822,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                                 onClick={() =>
                                   handleReviewVersion(selectedOrder.order.id, ver.id, 'approve')
                                 }
-                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-emerald-400"
+                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
                               >
                                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                                 <span>Approve &amp; Deliver</span>
@@ -1836,7 +1836,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                                     'request_revision',
                                   )
                                 }
-                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-200"
+                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
                               >
                                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                                 <span>Request Revision</span>
@@ -1846,7 +1846,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                                 onClick={() =>
                                   handleReviewVersion(selectedOrder.order.id, ver.id, 'reject')
                                 }
-                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-200"
+                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
                               >
                                 <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
                                 <span>Reject</span>
@@ -1856,7 +1856,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                         ))}
 
                         <div>
-                          <label htmlFor="admin-review-notes" className="block text-xs text-slate-400">
+                          <label htmlFor="admin-review-notes" className="block text-xs text-slate-600">
                             Review / Release Note (applied to next Approve / Revision click)
                           </label>
                           <input
@@ -1865,16 +1865,16 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                             value={reviewNotes}
                             onChange={(e) => setReviewNotes(e.target.value)}
                             placeholder="e.g. Verified all IEEE citations and architecture diagrams."
-                            className="mt-1 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-xs text-white"
+                            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                           />
                         </div>
                       </div>
                     )}
 
                     {previewBlobUrl && (
-                      <div className="rounded-xl border border-indigo-500/40 bg-[#060914] p-3">
+                      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                         <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <span className="font-mono text-indigo-300 break-all">
+                          <span className="font-mono font-semibold text-blue-700 break-all">
                             Administrator PDF Preview: {previewLabel}
                           </span>
                           <button
@@ -1883,7 +1883,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                               URL.revokeObjectURL(previewBlobUrl);
                               setPreviewBlobUrl(null);
                             }}
-                            className="shrink-0 text-slate-400 hover:text-white"
+                            className="shrink-0 font-medium text-slate-600 hover:text-slate-900"
                           >
                             Close Preview
                           </button>
@@ -1891,7 +1891,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                         <iframe
                           title="Administrator PDF Preview"
                           src={previewBlobUrl}
-                          className="h-[300px] sm:h-[460px] w-full rounded-lg border border-slate-800 bg-white"
+                          className="h-[300px] sm:h-[460px] w-full rounded-lg border border-slate-200 bg-white"
                         />
                       </div>
                     )}
@@ -1903,33 +1903,33 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
 
           {section === 'products' && (
             <div className="space-y-6">
-              <h1 className="font-display text-2xl font-bold text-white">Products &amp; INR Pricing</h1>
+              <h1 className="font-display text-2xl font-bold text-slate-900">Products &amp; INR Pricing</h1>
               <div className="space-y-3">
                 {products.map((prod) => (
                   <div
                     key={prod.id}
-                    className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-[#0B1022] p-5 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div>
-                      <div className="flex items-center gap-2 text-xs text-indigo-300">
+                      <div className="flex items-center gap-2 text-xs font-medium text-blue-700">
                         <span>{prod.category_name}</span>
                         {prod.category_under_maintenance ? (
-                          <span className="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-300">
-                            Under Maintenance
+                          <span className="font-semibold text-amber-700">
+                            · Under Maintenance
                           </span>
                         ) : prod.price_inr === 0 ? (
-                          <span className="rounded border border-emerald-500/40 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-300">
-                            Free (₹0)
+                          <span className="font-semibold text-emerald-700">
+                            · Free (₹0)
                           </span>
                         ) : null}
                       </div>
-                      <h2 className="font-display text-base font-semibold text-white">
+                      <h2 className="font-display text-base font-semibold text-slate-900">
                         {prod.title}
                       </h2>
-                      <p className="text-xs text-slate-400">{prod.subtitle}</p>
+                      <p className="text-xs text-slate-600">{prod.subtitle}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <label className="text-xs text-slate-400">
+                      <label className="text-xs text-slate-600">
                         Price (₹)
                         <input
                           type="number"
@@ -1938,10 +1938,10 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                           onChange={(e) =>
                             setEditingPrices((prev) => ({ ...prev, [prod.id]: e.target.value }))
                           }
-                          className="ml-2 w-24 rounded-md border border-slate-700 bg-[#060914] px-2.5 py-1.5 font-mono text-xs text-white tabular-nums"
+                          className="ml-2 w-24 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs text-slate-900 tabular-nums focus:border-slate-900 focus:outline-none"
                         />
                       </label>
-                      <label className="text-xs text-slate-400">
+                      <label className="text-xs text-slate-600">
                         Days
                         <input
                           type="number"
@@ -1950,13 +1950,13 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                           onChange={(e) =>
                             setEditingTurnaround((prev) => ({ ...prev, [prod.id]: e.target.value }))
                           }
-                          className="ml-2 w-16 rounded-md border border-slate-700 bg-[#060914] px-2.5 py-1.5 font-mono text-xs text-white tabular-nums"
+                          className="ml-2 w-16 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs text-slate-900 tabular-nums focus:border-slate-900 focus:outline-none"
                         />
                       </label>
                       <button
                         type="button"
                         onClick={() => handleSaveProduct(prod)}
-                        className="rounded-md bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-400"
+                        className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
                       >
                         Save
                       </button>
@@ -1965,8 +1965,8 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                         onClick={() => handleToggleProductActive(prod)}
                         className={`rounded-md border px-3 py-1.5 text-xs font-medium ${
                           prod.is_active
-                            ? 'border-emerald-500/40 text-emerald-300'
-                            : 'border-slate-700 text-slate-400'
+                            ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                            : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50'
                         }`}
                       >
                         {prod.is_active ? 'Active' : 'Hidden'}
@@ -1978,19 +1978,19 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
 
               <form
                 onSubmit={handleCreateProduct}
-                className="rounded-xl border border-slate-800 bg-[#0B1022] p-6 space-y-4"
+                className="rounded-xl border border-slate-200 bg-white p-6 space-y-4"
               >
-                <h2 className="font-display text-base font-semibold text-white">Add New PDF Service</h2>
+                <h2 className="font-display text-base font-semibold text-slate-900">Add New PDF Service</h2>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="new-prod-cat" className="block text-xs text-slate-300">
+                    <label htmlFor="new-prod-cat" className="block text-xs font-medium text-slate-700">
                       Category
                     </label>
                     <select
                       id="new-prod-cat"
                       value={newProdCategory}
                       onChange={(e) => setNewProdCategory(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-xs text-white"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
                     >
                       {categories.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -2000,7 +2000,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="new-prod-title" className="block text-xs text-slate-300">
+                    <label htmlFor="new-prod-title" className="block text-xs font-medium text-slate-700">
                       Service Title
                     </label>
                     <input
@@ -2009,11 +2009,11 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                       required
                       value={newProdTitle}
                       onChange={(e) => setNewProdTitle(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-xs text-white"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label htmlFor="new-prod-sub" className="block text-xs text-slate-300">
+                    <label htmlFor="new-prod-sub" className="block text-xs font-medium text-slate-700">
                       Subtitle
                     </label>
                     <input
@@ -2022,12 +2022,12 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                       required
                       value={newProdSubtitle}
                       onChange={(e) => setNewProdSubtitle(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-xs text-white"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="new-prod-price" className="block text-xs text-slate-300">
+                      <label htmlFor="new-prod-price" className="block text-xs font-medium text-slate-700">
                         Price (INR)
                       </label>
                       <input
@@ -2037,11 +2037,11 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                         required
                         value={newProdPrice}
                         onChange={(e) => setNewProdPrice(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 font-mono text-xs text-white"
+                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label htmlFor="new-prod-days" className="block text-xs text-slate-300">
+                      <label htmlFor="new-prod-days" className="block text-xs font-medium text-slate-700">
                         Turnaround Days
                       </label>
                       <input
@@ -2051,13 +2051,13 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                         required
                         value={newProdDays}
                         onChange={(e) => setNewProdDays(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 font-mono text-xs text-white"
+                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
                       />
                     </div>
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="new-prod-desc" className="block text-xs text-slate-300">
+                  <label htmlFor="new-prod-desc" className="block text-xs font-medium text-slate-700">
                     Description
                   </label>
                   <textarea
@@ -2067,12 +2067,12 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                     minLength={10}
                     value={newProdDesc}
                     onChange={(e) => setNewProdDesc(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-xs text-white"
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2 text-xs font-semibold text-white"
+                  className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
                 >
                   Create Service
                 </button>
@@ -2083,13 +2083,13 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
           {section === 'customers' && (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="font-display text-2xl font-bold text-white">Customer Directory</h1>
+                <h1 className="font-display text-2xl font-bold text-slate-900">Customer Directory</h1>
                 <button
                   type="button"
                   onClick={() => setSection('sheets')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-3.5 py-2 text-xs font-semibold text-indigo-200 hover:bg-indigo-500/20"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                 >
-                  <FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />
+                  <FileSpreadsheet className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
                   <span>Manage Google Sheets</span>
                 </button>
               </div>
@@ -2101,27 +2101,28 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                   hasGoogleSheetsToken &&
                   sheetsConfig?.google_spreadsheet_id &&
                   Number(sheetsConfig.auto_sync_customers ?? 1) === 1
-                    ? 'border-emerald-500/40 bg-emerald-500/5'
-                    : 'border-slate-800 bg-[#0B1022]'
+                    ? 'border-emerald-200 bg-emerald-50/70'
+                    : 'border-slate-200 bg-white'
                 }`}
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-white">
+                    <span className="font-semibold text-slate-900">
                       Auto-Sync New Registered Users to Google Sheets
                     </span>
                     <span
-                      className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${
+                      className={`font-mono text-[11px] font-semibold ${
                         autoSyncBusy
-                          ? 'border-sky-500/40 bg-sky-500/10 text-sky-300'
+                          ? 'text-blue-700'
                           : sessionAutoSyncAuthorized &&
                               hasGoogleSheetsToken &&
                               sheetsConfig?.google_spreadsheet_id &&
                               Number(sheetsConfig.auto_sync_customers ?? 1) === 1
-                            ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                            : 'border-amber-500/40 bg-amber-500/10 text-amber-200'
+                            ? 'text-emerald-700'
+                            : 'text-amber-700'
                       }`}
                     >
+                      ·{' '}
                       {autoSyncBusy
                         ? 'Syncing...'
                         : !sheetsConfig?.google_spreadsheet_id
@@ -2135,16 +2136,16 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                                 : 'Ready — Confirm to Activate'}
                     </span>
                   </div>
-                  <p className="text-slate-400">
+                  <p className="text-slate-600">
                     {sheetsConfig?.google_spreadsheet_id
                       ? `Target: "${sheetsConfig.google_spreadsheet_title || sheetsConfig.google_spreadsheet_id}" → tab "${sheetsConfig.google_customers_sheet_name || 'Customers'}".`
                       : 'Link or create a Google Spreadsheet in the Google Sheets tab to automatically append every newly registered user.'}
                   </p>
                   {lastAutoSyncMsg && (
-                    <p className="text-emerald-300">{lastAutoSyncMsg}</p>
+                    <p className="text-emerald-700">{lastAutoSyncMsg}</p>
                   )}
                   {autoSyncError && (
-                    <p className="text-rose-300">{autoSyncError}</p>
+                    <p className="text-rose-700">{autoSyncError}</p>
                   )}
                 </div>
 
@@ -2153,7 +2154,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                     <button
                       type="button"
                       onClick={() => setSection('sheets')}
-                      className="rounded-lg bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-400"
+                      className="rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800"
                     >
                       {!hasGoogleSheetsToken ? 'Connect Google in Google Sheets' : 'Link Spreadsheet'}
                     </button>
@@ -2162,7 +2163,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                       type="button"
                       disabled={autoSyncBusy}
                       onClick={() => setAutoSyncConfirmOpen(true)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400 disabled:opacity-40"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-40"
                     >
                       <UploadCloud className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Activate Auto-Sync Now</span>
@@ -2172,7 +2173,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                       type="button"
                       disabled={autoSyncBusy}
                       onClick={() => void runAutoSyncCustomersNow()}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/20 disabled:opacity-40"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 disabled:opacity-40"
                     >
                       <RefreshCw className={`h-3.5 w-3.5 ${autoSyncBusy ? 'animate-spin' : ''}`} aria-hidden="true" />
                       <span>Sync Now</span>
@@ -2181,44 +2182,42 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0B1022]">
+              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-800 bg-[#0F1631] text-slate-400">
+                  <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
                     <tr>
-                      <th className="px-4 py-3">Customer</th>
-                      <th className="px-4 py-3">Enrollment #</th>
-                      <th className="px-4 py-3">Organization</th>
-                      <th className="px-4 py-3">Terms</th>
-                      <th className="px-4 py-3 text-right">Orders</th>
-                      <th className="px-4 py-3 text-right">Total Spend (INR)</th>
+                      <th className="px-4 py-3 font-medium">Customer</th>
+                      <th className="px-4 py-3 font-medium">Enrollment #</th>
+                      <th className="px-4 py-3 font-medium">Organization</th>
+                      <th className="px-4 py-3 font-medium">Terms</th>
+                      <th className="px-4 py-3 text-right font-medium">Orders</th>
+                      <th className="px-4 py-3 text-right font-medium">Total Spend (INR)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70">
+                  <tbody className="divide-y divide-slate-200">
                     {customers.map((c) => (
-                      <tr key={c.id}>
+                      <tr key={c.id} className="hover:bg-slate-50">
                         <td className="px-4 py-3">
-                          <div className="font-medium text-white">{c.full_name}</div>
-                          <div className="text-slate-400">{c.email}</div>
+                          <div className="font-medium text-slate-900">{c.full_name}</div>
+                          <div className="text-slate-500">{c.email}</div>
                         </td>
-                        <td className="px-4 py-3 font-mono text-indigo-300">
+                        <td className="px-4 py-3 font-mono font-medium text-blue-700">
                           {c.latest_enrollment_number || '—'}
                         </td>
-                        <td className="px-4 py-3 text-slate-300">{c.organization || '—'}</td>
+                        <td className="px-4 py-3 text-slate-700">{c.organization || '—'}</td>
                         <td className="px-4 py-3">
                           <span
-                            className={`rounded border px-1.5 py-0.5 font-mono text-[11px] ${
-                              c.terms_accepted
-                                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                                : 'border-slate-700 bg-[#060914] text-slate-400'
+                            className={`font-mono text-[11px] font-medium ${
+                              c.terms_accepted ? 'text-emerald-700' : 'text-slate-500'
                             }`}
                           >
                             {c.terms_accepted ? 'Accepted' : 'Pending'}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-right font-mono text-slate-200 tabular-nums">
+                        <td className="px-4 py-3 text-right font-mono text-slate-700 tabular-nums">
                           {c.orders_count}
                         </td>
-                        <td className="px-4 py-3 text-right font-mono text-white tabular-nums">
+                        <td className="px-4 py-3 text-right font-mono font-semibold text-slate-900 tabular-nums">
                           {formatINRFromPaise(c.total_spent_paise)}
                         </td>
                       </tr>
@@ -2252,30 +2251,30 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
           {section === 'payments' && (
             <div className="space-y-6">
               <div>
-                <h1 className="font-display text-2xl font-bold text-white">
+                <h1 className="font-display text-2xl font-bold text-slate-900">
                   Razorpay &amp; UPI Payments
                 </h1>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-slate-600">
                   Configure your Indian UPI ID for GPay, PhonePe, Paytm, and BHIM, and monitor Razorpay INR checkout and webhook readiness.
                 </p>
               </div>
 
               {/* Indian UPI Receiver Configuration Card */}
-              <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-5 space-y-5">
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-4">
+              <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-5">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
                   <div>
-                    <h2 className="font-display text-base font-semibold text-white">
+                    <h2 className="font-display text-base font-semibold text-slate-900">
                       Indian UPI Receiver (GPay · PhonePe · Paytm · BHIM)
                     </h2>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-slate-600">
                       Save your merchant or personal UPI ID (VPA) and payee display name to accept direct Any-UPI transfers alongside Razorpay Checkout.
                     </p>
                   </div>
                   <span
                     className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold ${
                       paymentsData.config?.upiConfigured
-                        ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                        : 'border-slate-700 bg-[#060914] text-slate-400'
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                        : 'border-slate-200 bg-slate-50 text-slate-600'
                     }`}
                   >
                     {paymentsData.config?.upiConfigured ? 'UPI Receiver Connected' : 'Not Configured'}
@@ -2307,7 +2306,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                   className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
                 >
                   <div>
-                    <label htmlFor="cfg-upi-id" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="cfg-upi-id" className="block text-xs font-medium text-slate-700">
                       UPI ID for Any UPI App (VPA)
                     </label>
                     <input
@@ -2316,12 +2315,12 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                       value={cfgUpiId}
                       onChange={(e) => setCfgUpiId(e.target.value)}
                       placeholder="yourname@okaxis / yourname@ybl"
-                      className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 font-mono text-xs text-white focus:border-indigo-400 focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="cfg-upi-name" className="block text-xs font-medium text-slate-300">
+                    <label htmlFor="cfg-upi-name" className="block text-xs font-medium text-slate-700">
                       UPI Payee Name
                     </label>
                     <input
@@ -2331,7 +2330,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                       minLength={2}
                       value={cfgUpiPayeeName}
                       onChange={(e) => setCfgUpiPayeeName(e.target.value)}
-                      className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
                     />
                   </div>
 
@@ -2339,7 +2338,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                     <button
                       type="submit"
                       disabled={savingPayConfig}
-                      className="w-full rounded-lg bg-indigo-500 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-400 disabled:opacity-50"
+                      className="w-full rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
                     >
                       {savingPayConfig ? 'Saving...' : 'Save UPI Settings'}
                     </button>
@@ -2348,27 +2347,27 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
               </div>
 
               {/* Razorpay INR Payment Gateway Readiness */}
-              <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-5 space-y-4">
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-4">
+              <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
                   <div>
-                    <h2 className="font-display text-base font-semibold text-white">
+                    <h2 className="font-display text-base font-semibold text-slate-900">
                       Connect Razorpay (INR Cards, UPI &amp; NetBanking)
                     </h2>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-slate-600">
                       To receive real INR payments into your Razorpay-linked bank account, add{' '}
-                      <code className="text-slate-300">RAZORPAY_KEY_ID</code> (<code className="text-slate-300">rzp_live_...</code>),{' '}
-                      <code className="text-slate-300">RAZORPAY_KEY_SECRET</code>, and{' '}
-                      <code className="text-slate-300">RAZORPAY_WEBHOOK_SECRET</code> in server environment secrets, and subscribe the Webhook URL below to{' '}
-                      <code className="text-slate-300">payment.captured</code>, <code className="text-slate-300">order.paid</code>,{' '}
-                      <code className="text-slate-300">payment.failed</code>, and <code className="text-slate-300">refund.processed</code>.
+                      <code className="font-mono text-slate-800">RAZORPAY_KEY_ID</code> (<code className="font-mono text-slate-800">rzp_live_...</code>),{' '}
+                      <code className="font-mono text-slate-800">RAZORPAY_KEY_SECRET</code>, and{' '}
+                      <code className="font-mono text-slate-800">RAZORPAY_WEBHOOK_SECRET</code> in server environment secrets, and subscribe the Webhook URL below to{' '}
+                      <code className="font-mono text-slate-800">payment.captured</code>, <code className="font-mono text-slate-800">order.paid</code>,{' '}
+                      <code className="font-mono text-slate-800">payment.failed</code>, and <code className="font-mono text-slate-800">refund.processed</code>.
                       Secrets remain strictly server-side; Test Sandbox stays active until live/test keys are configured.
                     </p>
                   </div>
                   <span
                     className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold ${
                       paymentsData.config?.razorpayConfigured
-                        ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                        : 'border-amber-500/40 bg-amber-500/10 text-amber-200'
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                        : 'border-amber-200 bg-amber-50 text-amber-800'
                     }`}
                   >
                     {paymentsData.config?.razorpayConfigured
@@ -2378,9 +2377,9 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <div className="text-slate-400">
+                  <div className="text-slate-600">
                     {paymentsData.config?.razorpayKeyId
-                      ? <>Active Key ID: <code className="font-mono text-indigo-300">{paymentsData.config.razorpayKeyId}</code></>
+                      ? <>Active Key ID: <code className="font-mono font-medium text-blue-700">{paymentsData.config.razorpayKeyId}</code></>
                       : 'Add your Razorpay API Keys from Razorpay Dashboard → Account & Settings → API Keys into server secrets.'}
                   </div>
                   <button
@@ -2412,7 +2411,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                         setTestingRazorpay(false);
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-3 py-1.5 font-semibold text-indigo-200 hover:bg-indigo-500/20 disabled:opacity-50 shrink-0"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 shrink-0"
                   >
                     <RefreshCw className={`h-3.5 w-3.5 ${testingRazorpay ? 'animate-spin' : ''}`} aria-hidden="true" />
                     <span>{testingRazorpay ? 'Testing...' : 'Test Razorpay API Connection'}</span>
@@ -2420,51 +2419,51 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                 </div>
 
                 <div className="grid gap-2 sm:grid-cols-4 text-[11px]">
-                  <div className="rounded border border-slate-800 bg-[#060914] px-3 py-2">
-                    <div className="text-slate-400">RAZORPAY_KEY_ID</div>
-                    <div className={`mt-0.5 font-mono font-semibold ${paymentsData.config?.razorpayKeyIdConfigured ? 'text-emerald-300' : 'text-slate-400'}`}>
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                    <div className="text-slate-500">RAZORPAY_KEY_ID</div>
+                    <div className={`mt-0.5 font-mono font-semibold ${paymentsData.config?.razorpayKeyIdConfigured ? 'text-emerald-700' : 'text-slate-600'}`}>
                       {paymentsData.config?.razorpayKeyIdConfigured ? 'Configured (Env)' : 'Set in Env Vars'}
                     </div>
                   </div>
-                  <div className="rounded border border-slate-800 bg-[#060914] px-3 py-2">
-                    <div className="text-slate-400">RAZORPAY_KEY_SECRET</div>
-                    <div className={`mt-0.5 font-mono font-semibold ${paymentsData.config?.razorpaySecretConfigured ? 'text-emerald-300' : 'text-slate-400'}`}>
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                    <div className="text-slate-500">RAZORPAY_KEY_SECRET</div>
+                    <div className={`mt-0.5 font-mono font-semibold ${paymentsData.config?.razorpaySecretConfigured ? 'text-emerald-700' : 'text-slate-600'}`}>
                       {paymentsData.config?.razorpaySecretConfigured ? 'Configured (Env)' : 'Set in Env Vars'}
                     </div>
                   </div>
-                  <div className="rounded border border-slate-800 bg-[#060914] px-3 py-2">
-                    <div className="text-slate-400">RAZORPAY_WEBHOOK_SECRET</div>
-                    <div className={`mt-0.5 font-mono font-semibold ${paymentsData.config?.razorpayWebhookConfigured ? 'text-emerald-300' : 'text-slate-400'}`}>
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                    <div className="text-slate-500">RAZORPAY_WEBHOOK_SECRET</div>
+                    <div className={`mt-0.5 font-mono font-semibold ${paymentsData.config?.razorpayWebhookConfigured ? 'text-emerald-700' : 'text-slate-600'}`}>
                       {paymentsData.config?.razorpayWebhookConfigured ? 'Configured (Env)' : 'Set in Env Vars'}
                     </div>
                   </div>
-                  <div className="rounded border border-slate-800 bg-[#060914] px-3 py-2">
-                    <div className="text-slate-400">GATEWAY MODE (AUTO)</div>
-                    <div className="mt-0.5 font-mono font-semibold text-indigo-300 uppercase">
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                    <div className="text-slate-500">GATEWAY MODE (AUTO)</div>
+                    <div className="mt-0.5 font-mono font-semibold text-blue-700 uppercase">
                       {paymentsData.config?.razorpayMode || 'sandbox'}
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-slate-800 bg-[#060914] p-3 text-xs text-slate-300 space-y-1">
-                  <div className="font-semibold text-white">Where to enter Razorpay credentials (not editable in browser)</div>
-                  <p className="text-slate-400">
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700 space-y-1">
+                  <div className="font-semibold text-slate-900">Where to enter Razorpay credentials (not editable in browser)</div>
+                  <p className="text-slate-600">
                     For security, Razorpay keys and secrets are never entered in browser forms. Add{' '}
-                    <code className="text-slate-200">RAZORPAY_KEY_ID</code>,{' '}
-                    <code className="text-slate-200">RAZORPAY_KEY_SECRET</code>, and{' '}
-                    <code className="text-slate-200">RAZORPAY_WEBHOOK_SECRET</code> in{' '}
-                    <span className="text-slate-200">Vercel → Project Settings → Environment Variables</span>{' '}
-                    (or your server secrets / <code className="text-slate-200">.env</code>), then redeploy.{' '}
-                    <span className="text-slate-200">Gateway Mode</span> switches automatically between{' '}
-                    <code className="text-slate-200">TEST</code> (<code className="text-slate-200">rzp_test_...</code>) and{' '}
-                    <code className="text-slate-200">LIVE</code> (<code className="text-slate-200">rzp_live_...</code>).
+                    <code className="font-mono text-slate-900">RAZORPAY_KEY_ID</code>,{' '}
+                    <code className="font-mono text-slate-900">RAZORPAY_KEY_SECRET</code>, and{' '}
+                    <code className="font-mono text-slate-900">RAZORPAY_WEBHOOK_SECRET</code> in{' '}
+                    <span className="font-medium text-slate-900">Vercel → Project Settings → Environment Variables</span>{' '}
+                    (or your server secrets / <code className="font-mono text-slate-900">.env</code>), then redeploy.{' '}
+                    <span className="font-medium text-slate-900">Gateway Mode</span> switches automatically between{' '}
+                    <code className="font-mono text-slate-900">TEST</code> (<code className="font-mono text-slate-900">rzp_test_...</code>) and{' '}
+                    <code className="font-mono text-slate-900">LIVE</code> (<code className="font-mono text-slate-900">rzp_live_...</code>).
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-slate-800 bg-[#060914] px-3 py-2 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
                   <div className="min-w-0 truncate">
-                    <span className="text-slate-400 mr-2">Razorpay Webhook Endpoint:</span>
-                    <code className="font-mono text-indigo-300">
+                    <span className="text-slate-600 mr-2">Razorpay Webhook Endpoint:</span>
+                    <code className="font-mono font-medium text-blue-700">
                       {`${window.location.origin}/api/webhooks/razorpay`}
                     </code>
                   </div>
@@ -2481,10 +2480,10 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                         // Ignore clipboard errors
                       }
                     }}
-                    className="inline-flex items-center gap-1 rounded border border-slate-700 px-2.5 py-1 text-[11px] text-slate-200 hover:border-indigo-400 shrink-0"
+                    className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50 shrink-0"
                   >
                     {copiedRazorpayWebhookUrl ? (
-                      <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                      <Check className="h-3 w-3 text-emerald-600" aria-hidden="true" />
                     ) : (
                       <Copy className="h-3 w-3" aria-hidden="true" />
                     )}
@@ -2497,8 +2496,8 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                     role="status"
                     className={`rounded-lg border p-3 text-xs ${
                       razorpayTestResult.connected
-                        ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
-                        : 'border-amber-500/40 bg-amber-500/10 text-amber-100'
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                        : 'border-amber-200 bg-amber-50 text-amber-800'
                     }`}
                   >
                     {razorpayTestResult.message}
@@ -2508,8 +2507,8 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
 
               {/* Pending UPI Payment Verifications */}
               {paymentsData.payments.some((p) => p.status === 'pending_verification' && p.gateway === 'upi') && (
-                <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-5 space-y-3">
-                  <h2 className="font-display text-base font-semibold text-white">
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 space-y-3">
+                  <h2 className="font-display text-base font-semibold text-amber-950">
                     Pending UPI Payment Verifications
                   </h2>
                   <div className="space-y-2.5">
@@ -2520,20 +2519,20 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                         return (
                           <div
                             key={`verify-${p.id}`}
-                            className="flex flex-col gap-3 rounded-lg border border-amber-500/30 bg-[#0B1022] p-3.5 text-xs sm:flex-row sm:items-center sm:justify-between"
+                            className="flex flex-col gap-3 rounded-lg border border-amber-200 bg-white p-3.5 text-xs sm:flex-row sm:items-center sm:justify-between"
                           >
                             <div className="space-y-1">
-                              <div className="font-semibold text-white">
-                                <span className="font-mono text-indigo-300">{p.order_number}</span> ·{' '}
-                                <span className="uppercase font-mono text-sky-300">UPI</span> ·{' '}
+                              <div className="font-semibold text-slate-900">
+                                <span className="font-mono text-blue-700">{p.order_number}</span> ·{' '}
+                                <span className="uppercase font-mono text-slate-700">UPI</span> ·{' '}
                                 {p.customer_name} ({p.customer_email}) ·{' '}
-                                <span className="font-mono text-emerald-300">
+                                <span className="font-mono text-emerald-700">
                                   {formatINRFromPaise(p.amount_paise)}
                                 </span>
                               </div>
-                              <div className="text-slate-300">
+                              <div className="text-slate-600">
                                 UTR Reference:{' '}
-                                <span className="font-mono text-amber-300">{refValue}</span>
+                                <span className="font-mono font-semibold text-amber-800">{refValue}</span>
                                 {p.payer_upi_id ? ` · From ${p.payer_upi_id}` : ''}
                               </div>
                             </div>
@@ -2555,7 +2554,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                                     setBannerError(err.message || 'Failed to verify payment.');
                                   }
                                 }}
-                                className="rounded-md bg-emerald-500 px-3 py-1.5 font-semibold text-slate-950 hover:bg-emerald-400"
+                                className="rounded-md bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-700"
                               >
                                 Verify &amp; Mark Paid
                               </button>
@@ -2576,7 +2575,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                                     setBannerError(err.message || 'Failed to reject payment.');
                                   }
                                 }}
-                                className="rounded-md border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 font-semibold text-rose-200 hover:bg-rose-500/20"
+                                className="rounded-md border border-rose-200 bg-rose-50 px-3 py-1.5 font-semibold text-rose-700 hover:bg-rose-100"
                               >
                                 Reject
                               </button>
@@ -2589,38 +2588,38 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
               )}
 
               {/* Full Payments Ledger */}
-              <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0B1022]">
+              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-800 bg-[#0F1631] text-slate-400">
+                  <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
                     <tr>
-                      <th className="px-4 py-3">Order #</th>
-                      <th className="px-4 py-3">Method</th>
-                      <th className="px-4 py-3">Transaction / UTR / Capture ID</th>
-                      <th className="px-4 py-3">Mode</th>
-                      <th className="px-4 py-3">Status</th>
-                      <th className="px-4 py-3 text-right">Amount</th>
+                      <th className="px-4 py-3 font-medium">Order #</th>
+                      <th className="px-4 py-3 font-medium">Method</th>
+                      <th className="px-4 py-3 font-medium">Transaction / UTR / Capture ID</th>
+                      <th className="px-4 py-3 font-medium">Mode</th>
+                      <th className="px-4 py-3 font-medium">Status</th>
+                      <th className="px-4 py-3 text-right font-medium">Amount</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70">
+                  <tbody className="divide-y divide-slate-200">
                     {paymentsData.payments.map((p) => (
-                      <tr key={p.id}>
-                        <td className="px-4 py-3 font-mono text-indigo-300">{p.order_number}</td>
-                        <td className="px-4 py-3 uppercase font-mono text-slate-200">
+                      <tr key={p.id} className="hover:bg-slate-50">
+                        <td className="px-4 py-3 font-mono font-medium text-blue-700">{p.order_number}</td>
+                        <td className="px-4 py-3 uppercase font-mono text-slate-700">
                           {p.gateway || p.payment_method || 'razorpay'}
                         </td>
-                        <td className="px-4 py-3 font-mono text-slate-300">
+                        <td className="px-4 py-3 font-mono text-slate-700">
                           <div>{p.razorpay_order_id}</div>
                           {(p.upi_utr || p.razorpay_payment_id) && (
-                            <div className="text-[11px] text-slate-400">
+                            <div className="text-[11px] text-slate-500">
                               {p.upi_utr ? `UTR: ${p.upi_utr}` : p.razorpay_payment_id}
                             </div>
                           )}
                         </td>
-                        <td className="px-4 py-3 uppercase font-mono text-slate-400">{p.mode}</td>
-                        <td className="px-4 py-3 capitalize text-slate-200">
+                        <td className="px-4 py-3 uppercase font-mono text-slate-500">{p.mode}</td>
+                        <td className="px-4 py-3 capitalize text-slate-700">
                           {String(p.status || '').replace(/_/g, ' ')}
                         </td>
-                        <td className="px-4 py-3 text-right font-mono text-white tabular-nums">
+                        <td className="px-4 py-3 text-right font-mono font-semibold text-slate-900 tabular-nums">
                           <div>{formatINRFromPaise(p.amount_paise)}</div>
                         </td>
                       </tr>
@@ -2629,12 +2628,12 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                 </table>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-5">
-                <h2 className="font-display text-base font-semibold text-white">
+              <div className="rounded-xl border border-slate-200 bg-white p-5">
+                <h2 className="font-display text-base font-semibold text-slate-900">
                   Payment Webhook Events Log ({paymentsData.webhooks.length})
                 </h2>
                 {paymentsData.webhooks.length === 0 ? (
-                  <p className="mt-2 text-xs text-slate-400">
+                  <p className="mt-2 text-xs text-slate-600">
                     No payment gateway webhooks received yet. Duplicate deliveries are automatically ignored via event ID uniqueness.
                   </p>
                 ) : (
@@ -2642,11 +2641,11 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                     {paymentsData.webhooks.map((w) => (
                       <li
                         key={w.id}
-                        className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/70 pb-2"
+                        className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2 last:border-b-0"
                       >
-                        <span className="font-mono text-indigo-300">{w.event_id}</span>
-                        <span className="text-slate-300">{w.event_type}</span>
-                        <span className="text-emerald-400">
+                        <span className="font-mono font-medium text-blue-700">{w.event_id}</span>
+                        <span className="text-slate-700">{w.event_type}</span>
+                        <span className={w.signature_valid ? 'font-medium text-emerald-700' : 'font-medium text-rose-700'}>
                           {w.signature_valid ? 'Signature Valid' : 'Invalid'}
                         </span>
                       </li>
@@ -2659,37 +2658,37 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
 
           {section === 'downloads' && (
             <div className="space-y-4">
-              <h1 className="font-display text-2xl font-bold text-white">Authenticated Download Logs</h1>
-              <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0B1022]">
+              <h1 className="font-display text-2xl font-bold text-slate-900">Authenticated Download Logs</h1>
+              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-800 bg-[#0F1631] text-slate-400">
+                  <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
                     <tr>
-                      <th className="px-4 py-3">Timestamp</th>
-                      <th className="px-4 py-3">Order #</th>
-                      <th className="px-4 py-3">Customer</th>
-                      <th className="px-4 py-3">Asset Version</th>
-                      <th className="px-4 py-3">IP</th>
+                      <th className="px-4 py-3 font-medium">Timestamp</th>
+                      <th className="px-4 py-3 font-medium">Order #</th>
+                      <th className="px-4 py-3 font-medium">Customer</th>
+                      <th className="px-4 py-3 font-medium">Asset Version</th>
+                      <th className="px-4 py-3 font-medium">IP</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70">
+                  <tbody className="divide-y divide-slate-200">
                     {downloadLogs.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="px-4 py-8 text-center text-slate-400">
+                        <td colSpan={5} className="px-4 py-8 text-center text-slate-500">
                           No customer PDF downloads logged yet.
                         </td>
                       </tr>
                     ) : (
                       downloadLogs.map((dl) => (
-                        <tr key={dl.id}>
-                          <td className="px-4 py-3 font-mono text-slate-400 tabular-nums">
+                        <tr key={dl.id} className="hover:bg-slate-50">
+                          <td className="px-4 py-3 font-mono text-slate-500 tabular-nums">
                             {new Date(dl.downloaded_at + (dl.downloaded_at.endsWith('Z') ? '' : 'Z')).toLocaleString('en-IN')}
                           </td>
-                          <td className="px-4 py-3 font-mono text-indigo-300">{dl.order_number}</td>
-                          <td className="px-4 py-3 text-slate-200">{dl.customer_email}</td>
-                          <td className="px-4 py-3 font-mono text-slate-300">
+                          <td className="px-4 py-3 font-mono font-medium text-blue-700">{dl.order_number}</td>
+                          <td className="px-4 py-3 text-slate-700">{dl.customer_email}</td>
+                          <td className="px-4 py-3 font-mono text-slate-700">
                             v{dl.version_number} ({dl.original_filename})
                           </td>
-                          <td className="px-4 py-3 font-mono text-slate-400">{dl.ip_address}</td>
+                          <td className="px-4 py-3 font-mono text-slate-500">{dl.ip_address}</td>
                         </tr>
                       ))
                     )}
@@ -2701,16 +2700,16 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
 
           {section === 'support' && (
             <div className="space-y-4">
-              <h1 className="font-display text-2xl font-bold text-white">Customer Support Tickets</h1>
+              <h1 className="font-display text-2xl font-bold text-slate-900">Customer Support Tickets</h1>
               {tickets.length === 0 ? (
-                <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-8 text-sm text-slate-400">
+                <div className="rounded-xl border border-slate-200 bg-white p-8 text-sm text-slate-500">
                   No support tickets submitted.
                 </div>
               ) : (
                 tickets.map((t) => (
-                  <div key={t.id} className="rounded-xl border border-slate-800 bg-[#0B1022] p-5 space-y-3">
+                  <div key={t.id} className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="font-mono text-indigo-300">
+                      <span className="font-mono font-medium text-blue-700">
                         {t.ticket_number} · {t.customer_name} ({t.customer_email})
                       </span>
                       <select
@@ -2722,15 +2721,15 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                             [t.id]: e.target.value as 'open' | 'in_review' | 'resolved',
                           }))
                         }
-                        className="rounded-md border border-slate-700 bg-[#060914] px-2.5 py-1 text-xs text-white"
+                        className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
                       >
                         <option value="open">Open</option>
                         <option value="in_review">In Review</option>
                         <option value="resolved">Resolved</option>
                       </select>
                     </div>
-                    <h2 className="font-semibold text-white">{t.subject}</h2>
-                    <p className="text-xs text-slate-300">{t.message}</p>
+                    <h2 className="font-semibold text-slate-900">{t.subject}</h2>
+                    <p className="text-xs text-slate-600">{t.message}</p>
                     <div className="flex flex-col gap-2 sm:flex-row">
                       <input
                         type="text"
@@ -2739,12 +2738,12 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                           setTicketReplies((prev) => ({ ...prev, [t.id]: e.target.value }))
                         }
                         placeholder="Write response to customer..."
-                        className="flex-1 rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-xs text-white"
+                        className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => handleSaveTicket(t.id)}
-                        className="rounded-lg bg-indigo-500 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-400"
+                        className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
                       >
                         Save Reply
                       </button>
@@ -2762,23 +2761,23 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="single-order-gsheet-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4"
         >
-          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl border border-slate-700 bg-[#0B1022] p-4 sm:p-6 space-y-4">
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-4 sm:p-6 shadow-2xl space-y-4">
             <div>
-              <h2 id="single-order-gsheet-title" className="font-display text-lg font-bold text-white">
+              <h2 id="single-order-gsheet-title" className="font-display text-lg font-bold text-slate-900">
                 Confirm Order Export to Google Sheet
               </h2>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300 break-words">
-                Append order <span className="font-mono text-indigo-300 break-all">{selectedOrder.order.order_number}</span> along with customer information and all submitted requirement form fields into tab &ldquo;{singleExportConfirm.sheetName}&rdquo; of &ldquo;{singleExportConfirm.spreadsheetTitle}&rdquo;?
+              <p className="mt-2 text-xs leading-relaxed text-slate-600 break-words">
+                Append order <span className="font-mono font-medium text-blue-700 break-all">{selectedOrder.order.order_number}</span> along with customer information and all submitted requirement form fields into tab &ldquo;{singleExportConfirm.sheetName}&rdquo; of &ldquo;{singleExportConfirm.spreadsheetTitle}&rdquo;?
               </p>
             </div>
-            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 border-t border-slate-800 pt-4">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 border-t border-slate-200 pt-4">
               <button
                 type="button"
                 disabled={exportingSingleOrder}
                 onClick={() => setSingleExportConfirm(null)}
-                className="min-h-[42px] w-full sm:w-auto rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 hover:text-white"
+                className="min-h-[42px] w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
                 Cancel
               </button>
@@ -2786,7 +2785,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                 type="button"
                 disabled={exportingSingleOrder}
                 onClick={handleConfirmSingleOrderExport}
-                className="min-h-[42px] w-full sm:w-auto rounded-lg bg-indigo-500 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-400 disabled:opacity-50"
+                className="min-h-[42px] w-full sm:w-auto rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
               >
                 {exportingSingleOrder ? 'Exporting...' : 'Confirm & Export'}
               </button>
@@ -2799,28 +2798,28 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="customers-autosync-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4"
         >
-          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl border border-slate-700 bg-[#0B1022] p-4 sm:p-6 space-y-4">
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-4 sm:p-6 shadow-2xl space-y-4">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
               <div className="min-w-0">
-                <h2 id="customers-autosync-title" className="font-display text-lg font-bold text-white">
+                <h2 id="customers-autosync-title" className="font-display text-lg font-bold text-slate-900">
                   Confirm Automatic New-User Sync
                 </h2>
-                <p className="mt-2 text-xs leading-relaxed text-slate-300 break-words">
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 break-words">
                   Authorize Project Market to automatically append newly registered customer accounts to tab &ldquo;
                   {sheetsConfig.google_customers_sheet_name || 'Customers'}&rdquo; in &ldquo;
                   {sheetsConfig.google_spreadsheet_title || sheetsConfig.google_spreadsheet_id}&rdquo; whenever a new user registers?
                 </p>
               </div>
             </div>
-            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 border-t border-slate-800 pt-4">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 border-t border-slate-200 pt-4">
               <button
                 type="button"
                 disabled={autoSyncBusy}
                 onClick={() => setAutoSyncConfirmOpen(false)}
-                className="min-h-[42px] w-full sm:w-auto rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 hover:text-white"
+                className="min-h-[42px] w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
                 Cancel
               </button>
@@ -2832,7 +2831,7 @@ export function AdminDashboardPage({ onNavigate }: AdminDashboardPageProps) {
                   setAutoSyncConfirmOpen(false);
                   await runAutoSyncCustomersNow(true);
                 }}
-                className="min-h-[42px] w-full sm:w-auto rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400 disabled:opacity-50"
+                className="min-h-[42px] w-full sm:w-auto rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
               >
                 {autoSyncBusy ? 'Syncing...' : 'Confirm & Activate'}
               </button>

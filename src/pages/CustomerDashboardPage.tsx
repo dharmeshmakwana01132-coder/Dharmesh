@@ -556,7 +556,7 @@ export function CustomerDashboardPage({
   if (authLoading) {
     return (
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <div className="h-64 animate-pulse rounded-xl border border-slate-800 bg-[#0B1022]" />
+        <div className="h-64 animate-pulse rounded-xl border border-slate-200 bg-white" />
       </div>
     );
   }
@@ -565,24 +565,24 @@ export function CustomerDashboardPage({
     const loginTarget = initialTab === 'info' ? '/info' : initialTab === 'support' ? '/support' : '/dashboard';
     return (
       <div className="mx-auto max-w-xl px-4 py-10 sm:py-16 text-center">
-        <h1 className="font-display text-2xl font-bold text-white">
+        <h1 className="font-display text-2xl font-bold text-slate-900">
           {initialTab === 'info' ? 'Report Info & Downloads' : 'Customer Dashboard'}
         </h1>
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm text-slate-600">
           Sign in to view your report progress, approved PDF downloads, and order history.
         </p>
         <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
           <button
             type="button"
             onClick={() => onNavigate(`/login?redirect=${encodeURIComponent(loginTarget)}`)}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
           >
             Sign In
           </button>
           <button
             type="button"
             onClick={() => onNavigate(`/register?redirect=${encodeURIComponent(loginTarget)}`)}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-700 px-5 py-2.5 text-sm font-medium text-slate-200"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
             Register
           </button>
@@ -593,19 +593,19 @@ export function CustomerDashboardPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-7 sm:py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 border-b border-slate-800 pb-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wider text-indigo-300">
+          <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
             Customer Workspace
           </p>
-          <h1 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl break-words">
+          <h1 className="mt-1 font-display text-2xl font-bold text-slate-900 sm:text-3xl break-words">
             {user.role === 'admin' ? 'Storefront Owner' : user.full_name}
           </h1>
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
             <span className="break-all">
               {user.role === 'admin' ? 'Owner Workspace Preview' : user.email}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
               <Radio className="h-3.5 w-3.5" aria-hidden="true" />
               <span>
                 {firestoreListening
@@ -628,7 +628,7 @@ export function CustomerDashboardPage({
                   setActionError(err?.message || 'Google sign-in cancelled.'),
                 );
               }}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-3 py-2 text-xs font-medium text-indigo-200 hover:bg-indigo-500/20 disabled:opacity-50"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-medium text-blue-800 hover:bg-blue-100 disabled:opacity-50"
             >
               <span>{signingInGoogle ? 'Connecting...' : 'Enable Google Firestore Sync'}</span>
             </button>
@@ -637,11 +637,11 @@ export function CustomerDashboardPage({
           <button
             type="button"
             onClick={() => setShowAllAlerts((prev) => !prev)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1022] px-3 py-2 text-xs font-medium text-slate-200 hover:border-indigo-400"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:border-slate-400 hover:text-slate-900"
           >
-            <Bell className="h-3.5 w-3.5 text-indigo-300" aria-hidden="true" />
+            <Bell className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
             <span>Notifications</span>
-            <span className="font-mono text-xs text-emerald-300 tabular-nums">
+            <span className="font-mono text-xs font-semibold text-emerald-700 tabular-nums">
               ({unreadAlerts.length})
             </span>
           </button>
@@ -652,18 +652,18 @@ export function CustomerDashboardPage({
               await logout();
               onNavigate('/');
             }}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-700 px-3.5 py-2 text-xs font-medium text-slate-300 hover:text-white sm:order-last"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 sm:order-last"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Sign Out</span>
           </button>
 
-          <div className="flex w-full sm:w-auto items-center gap-1 overflow-x-auto rounded-lg border border-slate-800 bg-[#0B1022] p-1">
+          <div className="flex w-full sm:w-auto items-center gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-slate-100 p-1">
             <button
               type="button"
               onClick={() => setActiveTab('orders')}
-              className={`shrink-0 min-h-[38px] rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap ${
-                activeTab === 'orders' ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:text-white'
+              className={`shrink-0 min-h-[38px] rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
+                activeTab === 'orders' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Order History
@@ -671,8 +671,8 @@ export function CustomerDashboardPage({
             <button
               type="button"
               onClick={() => setActiveTab('info')}
-              className={`shrink-0 min-h-[38px] rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap ${
-                activeTab === 'info' ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:text-white'
+              className={`shrink-0 min-h-[38px] rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
+                activeTab === 'info' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Info
@@ -680,8 +680,8 @@ export function CustomerDashboardPage({
             <button
               type="button"
               onClick={() => setActiveTab('profile')}
-              className={`shrink-0 min-h-[38px] rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap ${
-                activeTab === 'profile' ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:text-white'
+              className={`shrink-0 min-h-[38px] rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
+                activeTab === 'profile' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Profile
@@ -689,8 +689,8 @@ export function CustomerDashboardPage({
             <button
               type="button"
               onClick={() => setActiveTab('support')}
-              className={`shrink-0 min-h-[38px] rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap ${
-                activeTab === 'support' ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:text-white'
+              className={`shrink-0 min-h-[38px] rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
+                activeTab === 'support' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Support ({tickets.length})
@@ -703,12 +703,12 @@ export function CustomerDashboardPage({
       {(unreadAlerts.length > 0 || showAllAlerts) && (
         <section aria-label="Order status notifications" className="mt-6 space-y-3">
           {unreadAlerts.length === 0 ? (
-            <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#0B1022] px-4 py-3 text-xs text-slate-400">
+            <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600">
               <span>No unread status notifications. You will be alerted immediately when an order moves from In Progress to Ready.</span>
               <button
                 type="button"
                 onClick={() => setShowAllAlerts(false)}
-                className="text-slate-400 hover:text-white"
+                className="font-medium text-slate-600 hover:text-slate-900"
               >
                 Close
               </button>
@@ -722,18 +722,18 @@ export function CustomerDashboardPage({
                   role="status"
                   className={`flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between ${
                     isPaymentAlert
-                      ? 'border-indigo-500/50 bg-indigo-500/10'
-                      : 'border-emerald-500/50 bg-emerald-500/10'
+                      ? 'border-blue-200 bg-blue-50'
+                      : 'border-emerald-200 bg-emerald-50'
                   }`}
                 >
                   <div className="flex items-start gap-3">
                     {isPaymentAlert ? (
-                      <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-indigo-300" aria-hidden="true" />
+                      <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" aria-hidden="true" />
                     ) : (
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                     )}
                     <div className="text-xs space-y-1">
-                      <div className="flex flex-wrap items-center gap-2 font-semibold text-white">
+                      <div className="flex flex-wrap items-center gap-2 font-semibold text-slate-900">
                         <span>
                           {isPaymentAlert
                             ? 'Eligibility Approved · Payment Requested'
@@ -741,16 +741,16 @@ export function CustomerDashboardPage({
                         </span>
                         <span
                           className={`font-mono ${
-                            isPaymentAlert ? 'text-indigo-300' : 'text-emerald-300'
+                            isPaymentAlert ? 'text-blue-700' : 'text-emerald-700'
                           }`}
                         >
                           {alert.orderNumber}
                         </span>
-                        <span className="text-slate-300">
+                        <span className="text-slate-600">
                           ({alert.fromStage} → {alert.toStage})
                         </span>
                       </div>
-                      <p className={isPaymentAlert ? 'text-indigo-100/90' : 'text-emerald-100/90'}>
+                      <p className={isPaymentAlert ? 'text-blue-900' : 'text-emerald-900'}>
                         {alert.message}
                       </p>
                     </div>
@@ -761,7 +761,7 @@ export function CustomerDashboardPage({
                         <button
                           type="button"
                           onClick={() => onNavigate(`/checkout/${alert.orderId}`)}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-400"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800"
                         >
                           <CreditCard className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Complete Payment</span>
@@ -773,7 +773,7 @@ export function CustomerDashboardPage({
                             setActiveTab('orders');
                             void openOrderDetail(alert.orderId);
                           }}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
                         >
                           <Download className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>View &amp; Download</span>
@@ -783,10 +783,10 @@ export function CustomerDashboardPage({
                       type="button"
                       aria-label="Dismiss notification"
                       onClick={() => handleDismissAlert(alert)}
-                      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-2 text-xs ${
+                      className={`inline-flex items-center gap-1 rounded-lg border bg-white px-2.5 py-2 text-xs ${
                         isPaymentAlert
-                          ? 'border-indigo-500/40 text-indigo-100 hover:bg-indigo-500/20'
-                          : 'border-emerald-500/40 text-emerald-100 hover:bg-emerald-500/20'
+                          ? 'border-blue-200 text-blue-800 hover:bg-blue-100'
+                          : 'border-emerald-200 text-emerald-800 hover:bg-emerald-100'
                       }`}
                     >
                       <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -801,12 +801,12 @@ export function CustomerDashboardPage({
       )}
 
       {actionError && (
-        <div role="alert" className="mt-5 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3.5 text-xs text-rose-200">
+        <div role="alert" className="mt-5 rounded-lg border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-700">
           {actionError}
         </div>
       )}
       {actionSuccess && (
-        <div role="status" className="mt-5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3.5 text-xs text-emerald-200">
+        <div role="status" className="mt-5 rounded-lg border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-800">
           {actionSuccess}
         </div>
       )}
@@ -829,17 +829,17 @@ export function CustomerDashboardPage({
         <div className="mt-6 sm:mt-8 grid gap-6 sm:gap-8 lg:grid-cols-12">
           <div className={selectedOrder ? 'min-w-0 lg:col-span-7' : 'min-w-0 lg:col-span-12'}>
             {loadingOrders ? (
-              <div className="h-56 animate-pulse rounded-xl border border-slate-800 bg-[#0B1022]" />
+              <div className="h-56 animate-pulse rounded-xl border border-slate-200 bg-white" />
             ) : orders.length === 0 ? (
-              <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-8 sm:p-12 text-center">
-                <h2 className="font-display text-lg font-semibold text-white">No Orders Yet</h2>
-                <p className="mt-1.5 text-sm text-slate-400">
+              <div className="rounded-xl border border-slate-200 bg-white p-8 sm:p-12 text-center">
+                <h2 className="font-display text-lg font-semibold text-slate-900">No Orders Yet</h2>
+                <p className="mt-1.5 text-sm text-slate-600">
                   Browse our bespoke PDF services to submit your first custom brief.
                 </p>
                 <button
                   type="button"
                   onClick={() => onNavigate('/marketplace')}
-                  className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-2.5 text-xs font-semibold text-white"
+                  className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-slate-900 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
                 >
                   Explore Services
                 </button>
@@ -850,33 +850,33 @@ export function CustomerDashboardPage({
                   {orders.map((ord) => (
                     <div
                       key={ord.id}
-                      className="rounded-xl border border-slate-800 bg-[#0B1022] p-4 space-y-3"
+                      className="rounded-xl border border-slate-200 bg-white p-4 space-y-3"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="font-mono text-xs text-indigo-300 break-all">
+                          <div className="font-mono text-xs font-semibold text-blue-700 break-all">
                             {ord.order_number}
                           </div>
-                          <div className="mt-0.5 font-medium text-sm text-white break-words">
+                          <div className="mt-0.5 font-medium text-sm text-slate-900 break-words">
                             {ord.product_snapshot_title}
                           </div>
-                          <div className="text-xs text-slate-400 break-words">
+                          <div className="text-xs text-slate-500 break-words">
                             {ord.project_title || 'Custom PDF brief'}
                           </div>
                         </div>
-                        <div className="font-mono text-xs font-semibold text-white tabular-nums shrink-0">
+                        <div className="font-mono text-xs font-semibold text-slate-900 tabular-nums shrink-0">
                           {formatAmountDisplayFromPaise(ord.amount_paise)}
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/70 pt-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3">
                         <StatusText status={ord.status} />
                         <div className="flex flex-wrap items-center gap-2">
                           {ord.status === 'PENDING_PAYMENT' && (
                             <button
                               type="button"
                               onClick={() => onNavigate(`/checkout/${ord.id}`)}
-                              className="inline-flex min-h-[38px] items-center gap-1 rounded-md bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white"
+                              className="inline-flex min-h-[38px] items-center gap-1 rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
                             >
                               <CreditCard className="h-3 w-3" aria-hidden="true" />
                               <span>Pay</span>
@@ -893,7 +893,7 @@ export function CustomerDashboardPage({
                                     ord.project_title || ord.product_snapshot_title,
                                   )
                                 }
-                                className="inline-flex min-h-[38px] items-center gap-1 rounded-md bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-slate-950"
+                                className="inline-flex min-h-[38px] items-center gap-1 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
                               >
                                 <Download className="h-3 w-3" aria-hidden="true" />
                                 <span>PDF</span>
@@ -908,7 +908,7 @@ export function CustomerDashboardPage({
                                     `/services/edit-academic-document?refOrder=${encodeURIComponent(ord.order_number)}`,
                                   )
                                 }
-                                className="inline-flex min-h-[38px] items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/20"
+                                className="inline-flex min-h-[38px] items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
                               >
                                 <Edit3 className="h-3 w-3" aria-hidden="true" />
                                 <span>Free Edit</span>
@@ -917,7 +917,7 @@ export function CustomerDashboardPage({
                           <button
                             type="button"
                             onClick={() => openOrderDetail(ord.id)}
-                            className="inline-flex min-h-[38px] items-center rounded-md border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-indigo-400"
+                            className="inline-flex min-h-[38px] items-center rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                           >
                             Details
                           </button>
@@ -927,9 +927,9 @@ export function CustomerDashboardPage({
                   ))}
                 </div>
 
-                <div className="hidden sm:block overflow-x-auto rounded-xl border border-slate-800 bg-[#0B1022]">
+                <div className="hidden sm:block overflow-x-auto rounded-xl border border-slate-200 bg-white">
                   <table className="w-full text-left text-sm">
-                    <thead className="border-b border-slate-800 bg-[#0F1631] text-xs font-medium text-slate-400">
+                    <thead className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-600">
                       <tr>
                         <th className="px-3.5 py-3">Order</th>
                         {!selectedOrder && <th className="px-3.5 py-3">Service</th>}
@@ -938,21 +938,21 @@ export function CustomerDashboardPage({
                         <th className="px-3.5 py-3 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/70">
+                    <tbody className="divide-y divide-slate-200">
                       {orders.map((ord) => (
-                        <tr key={ord.id} className="hover:bg-slate-900/40">
+                        <tr key={ord.id} className="hover:bg-slate-50">
                           <td className="px-3.5 py-3.5 whitespace-nowrap">
-                            <div className="font-mono text-xs text-indigo-300">{ord.order_number}</div>
+                            <div className="font-mono text-xs font-semibold text-blue-700">{ord.order_number}</div>
                             {selectedOrder && (
-                              <div className="mt-0.5 text-xs text-slate-300 truncate max-w-[160px]">
+                              <div className="mt-0.5 text-xs text-slate-600 truncate max-w-[160px]">
                                 {ord.product_snapshot_title}
                               </div>
                             )}
                           </td>
                           {!selectedOrder && (
                             <td className="px-3.5 py-3.5 max-w-[200px]">
-                              <div className="font-medium text-white truncate">{ord.product_snapshot_title}</div>
-                              <div className="text-xs text-slate-400 truncate">
+                              <div className="font-medium text-slate-900 truncate">{ord.product_snapshot_title}</div>
+                              <div className="text-xs text-slate-500 truncate">
                                 {ord.project_title || 'Custom PDF brief'}
                               </div>
                             </td>
@@ -960,7 +960,7 @@ export function CustomerDashboardPage({
                           <td className="px-3.5 py-3.5 whitespace-nowrap">
                             <StatusText status={ord.status} />
                           </td>
-                          <td className="px-3.5 py-3.5 text-right font-mono text-xs text-white tabular-nums whitespace-nowrap">
+                          <td className="px-3.5 py-3.5 text-right font-mono text-xs font-semibold text-slate-900 tabular-nums whitespace-nowrap">
                             {formatAmountDisplayFromPaise(ord.amount_paise)}
                           </td>
                           <td className="px-3.5 py-3.5 text-right whitespace-nowrap">
@@ -969,7 +969,7 @@ export function CustomerDashboardPage({
                                 <button
                                   type="button"
                                   onClick={() => onNavigate(`/checkout/${ord.id}`)}
-                                  className="inline-flex items-center gap-1 rounded-md bg-indigo-500 px-2.5 py-1.5 text-xs font-semibold text-white"
+                                  className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
                                 >
                                   <CreditCard className="h-3 w-3" aria-hidden="true" />
                                   <span>Pay</span>
@@ -986,7 +986,7 @@ export function CustomerDashboardPage({
                                         ord.project_title || ord.product_snapshot_title,
                                       )
                                     }
-                                    className="inline-flex items-center gap-1 rounded-md bg-emerald-500 px-2.5 py-1.5 text-xs font-semibold text-slate-950"
+                                    className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
                                   >
                                     <Download className="h-3 w-3" aria-hidden="true" />
                                     <span>PDF</span>
@@ -1001,7 +1001,7 @@ export function CustomerDashboardPage({
                                         `/services/edit-academic-document?refOrder=${encodeURIComponent(ord.order_number)}`,
                                       )
                                     }
-                                    className="inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/20"
+                                    className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
                                   >
                                     <Edit3 className="h-3 w-3" aria-hidden="true" />
                                     <span>Free Edit</span>
@@ -1010,7 +1010,7 @@ export function CustomerDashboardPage({
                               <button
                                 type="button"
                                 onClick={() => openOrderDetail(ord.id)}
-                                className="rounded-md border border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-indigo-400"
+                                className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                               >
                                 Details
                               </button>
@@ -1027,13 +1027,13 @@ export function CustomerDashboardPage({
 
           {selectedOrder && (
             <div className="min-w-0 lg:col-span-5">
-              <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-4 sm:p-6 space-y-5">
-                <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-4">
+              <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6 space-y-5 shadow-xs">
+                <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
                   <div className="min-w-0">
-                    <div className="font-mono text-xs text-indigo-300 break-all">
+                    <div className="font-mono text-xs font-semibold text-blue-700 break-all">
                       {selectedOrder.order.order_number}
                     </div>
-                    <h2 className="mt-1 font-display text-lg font-bold text-white break-words">
+                    <h2 className="mt-1 font-display text-lg font-bold text-slate-900 break-words">
                       {selectedOrder.requirements?.project_title ||
                         selectedOrder.order.product_snapshot_title}
                     </h2>
@@ -1041,7 +1041,7 @@ export function CustomerDashboardPage({
                   <button
                     type="button"
                     onClick={() => setSelectedOrder(null)}
-                    className="shrink-0 min-h-[36px] px-2 text-xs text-slate-400 hover:text-white"
+                    className="shrink-0 min-h-[36px] px-2 text-xs font-medium text-slate-500 hover:text-slate-900"
                   >
                     Close
                   </button>
@@ -1052,38 +1052,38 @@ export function CustomerDashboardPage({
                   <button
                     type="button"
                     onClick={() => onNavigate(`/track/${selectedOrder.order.order_number}`)}
-                    className="inline-flex min-h-[36px] items-center gap-1 text-indigo-300 hover:text-indigo-200"
+                    className="inline-flex min-h-[36px] items-center gap-1 font-medium text-blue-700 hover:text-blue-800"
                   >
                     <span>Tracking Timeline</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </button>
                 </div>
 
-                <div className="rounded-lg border border-slate-800 bg-[#060914] p-3 text-xs space-y-2">
-                  <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-300">
-                    <span className="text-slate-400 shrink-0">Name:</span>
-                    <span className="text-white font-medium sm:text-right break-words">
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs space-y-2">
+                  <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-700">
+                    <span className="text-slate-500 shrink-0">Name:</span>
+                    <span className="text-slate-900 font-medium sm:text-right break-words">
                       {selectedOrder.requirements?.customer_full_name || user.full_name}
                     </span>
                   </div>
-                  <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-300">
-                    <span className="text-slate-400 shrink-0">Email:</span>
-                    <span className="text-slate-200 sm:text-right break-all">
+                  <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-700">
+                    <span className="text-slate-500 shrink-0">Email:</span>
+                    <span className="text-slate-700 sm:text-right break-all">
                       {selectedOrder.requirements?.customer_email || user.email}
                     </span>
                   </div>
                   {selectedOrder.requirements?.enrollment_number && (
-                    <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-300">
-                      <span className="text-slate-400 shrink-0">Enrollment #:</span>
-                      <span className="font-mono text-indigo-300 sm:text-right break-all">
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-700">
+                      <span className="text-slate-500 shrink-0">Enrollment #:</span>
+                      <span className="font-mono font-semibold text-blue-700 sm:text-right break-all">
                         {selectedOrder.requirements.enrollment_number}
                       </span>
                     </div>
                   )}
                   {selectedOrder.order.reference_order_number && (
-                    <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-300">
-                      <span className="text-slate-400 shrink-0">Original Academic Order:</span>
-                      <span className="font-mono text-emerald-300 sm:text-right break-all">
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-3 text-slate-700">
+                      <span className="text-slate-500 shrink-0">Original Academic Order:</span>
+                      <span className="font-mono font-semibold text-emerald-700 sm:text-right break-all">
                         {selectedOrder.order.reference_order_number}
                       </span>
                     </div>
@@ -1091,13 +1091,13 @@ export function CustomerDashboardPage({
                 </div>
 
                 {selectedOrder.order.status === 'APPLIED' && (
-                  <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3.5 text-xs text-amber-100">
+                  <div className="rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
                     Application submitted with zero upfront charge. Payment unlocks once the storefront owner approves your eligibility.
                   </div>
                 )}
 
                 {selectedOrder.order.status === 'ELIGIBILITY_REJECTED' && (
-                  <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-3.5 text-xs text-rose-100">
+                  <div className="rounded-lg border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-700">
                     {selectedOrder.order.admin_notes?.trim()
                       ? `Application declined: ${selectedOrder.order.admin_notes}`
                       : 'This application was marked not eligible by the storefront owner. No payment was taken.'}
@@ -1108,7 +1108,7 @@ export function CustomerDashboardPage({
                   <button
                     type="button"
                     onClick={() => onNavigate(`/checkout/${selectedOrder.order.id}`)}
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-400"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800"
                   >
                     <CreditCard className="h-4 w-4" aria-hidden="true" />
                     <span>Eligibility Approved · Complete Payment</span>
@@ -1123,26 +1123,26 @@ export function CustomerDashboardPage({
                         `/services/${selectedOrder.order.product_slug}?editOrderId=${selectedOrder.order.id}`,
                       )
                     }
-                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-3.5 py-2 text-xs font-semibold text-indigo-200 hover:bg-indigo-500/20"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                   >
                     Edit Application Requirements
                   </button>
                 )}
 
-                <div className="space-y-2 text-xs text-slate-300">
-                  <div className="font-semibold text-slate-200">Submitted Instructions</div>
-                  <p className="whitespace-pre-wrap break-words rounded-lg border border-slate-800 bg-[#060914] p-3 text-slate-300">
+                <div className="space-y-2 text-xs text-slate-700">
+                  <div className="font-semibold text-slate-900">Submitted Instructions</div>
+                  <p className="whitespace-pre-wrap break-words rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-700">
                     {selectedOrder.requirements?.instructions?.trim() || 'None provided'}
                   </p>
                 </div>
 
                 {selectedOrder.canDownload && (
-                  <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 space-y-3">
-                    <div className="text-xs font-semibold text-emerald-200">
+                  <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 space-y-3">
+                    <div className="text-xs font-semibold text-emerald-900">
                       Document Ready for Download (v{selectedOrder.delivery?.version_number})
                     </div>
                     {selectedOrder.delivery?.release_note && (
-                      <p className="text-xs text-emerald-100/80 break-words">
+                      <p className="text-xs text-emerald-800 break-words">
                         Owner Note: {selectedOrder.delivery.release_note}
                       </p>
                     )}
@@ -1156,7 +1156,7 @@ export function CustomerDashboardPage({
                             selectedOrder.order.product_snapshot_title,
                         )
                       }
-                      className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400"
+                      className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
                     >
                       <Download className="h-4 w-4" aria-hidden="true" />
                       <span>Download Approved PDF</span>
@@ -1167,10 +1167,10 @@ export function CustomerDashboardPage({
                 {(selectedOrder.order.status === 'APPROVED' ||
                   selectedOrder.order.status === 'DELIVERED') &&
                   selectedOrder.order.revision_count < selectedOrder.order.revision_limit && (
-                    <form onSubmit={handleRevisionSubmit} className="border-t border-slate-800 pt-4 space-y-3">
+                    <form onSubmit={handleRevisionSubmit} className="border-t border-slate-200 pt-4 space-y-3">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-white">Request Revision</span>
-                        <span className="font-mono text-slate-400 tabular-nums">
+                        <span className="font-semibold text-slate-900">Request Revision</span>
+                        <span className="font-mono text-slate-500 tabular-nums">
                           {selectedOrder.order.revision_count} / {selectedOrder.order.revision_limit} used
                         </span>
                       </div>
@@ -1181,12 +1181,12 @@ export function CustomerDashboardPage({
                         value={revisionNotes}
                         onChange={(e) => setRevisionNotes(e.target.value)}
                         placeholder="Describe specific edits needed in your PDF..."
-                        className="w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none"
+                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                       />
                       <button
                         type="submit"
                         disabled={requestingRevision}
-                        className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-500/20 disabled:opacity-50"
+                        className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-800 hover:bg-amber-100 disabled:opacity-50"
                       >
                         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{requestingRevision ? 'Submitting...' : 'Submit Revision Request'}</span>
@@ -1201,15 +1201,15 @@ export function CustomerDashboardPage({
 
       {activeTab === 'profile' && (
         <div className="mt-6 sm:mt-8 grid gap-6 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-7 rounded-xl border border-slate-800 bg-[#0B1022] p-5 sm:p-8">
-            <div className="flex items-center gap-2 text-indigo-300">
+          <div className="min-w-0 lg:col-span-7 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-8">
+            <div className="flex items-center gap-2 text-blue-700">
               <User className="h-5 w-5" aria-hidden="true" />
-              <h2 className="font-display text-xl font-bold text-white">Customer Profile</h2>
+              <h2 className="font-display text-xl font-bold text-slate-900">Customer Profile</h2>
             </div>
             <form onSubmit={handleSaveProfile} className="mt-6 space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="prof-name" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="prof-name" className="block text-xs font-medium text-slate-700">
                     Full Name
                   </label>
                   <input
@@ -1218,11 +1218,11 @@ export function CustomerDashboardPage({
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label htmlFor="prof-phone" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="prof-phone" className="block text-xs font-medium text-slate-700">
                     Phone Number
                   </label>
                   <input
@@ -1230,14 +1230,14 @@ export function CustomerDashboardPage({
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="prof-org" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="prof-org" className="block text-xs font-medium text-slate-700">
                     University / Organization
                   </label>
                   <input
@@ -1245,11 +1245,11 @@ export function CustomerDashboardPage({
                     type="text"
                     value={organization}
                     onChange={(e) => setOrganization(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label htmlFor="prof-level" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="prof-level" className="block text-xs font-medium text-slate-700">
                     Academic / Role Level
                   </label>
                   <input
@@ -1258,21 +1258,21 @@ export function CustomerDashboardPage({
                     value={academicLevel}
                     onChange={(e) => setAcademicLevel(e.target.value)}
                     placeholder="e.g. M.Tech / Senior Designer"
-                    className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="prof-cite" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="prof-cite" className="block text-xs font-medium text-slate-700">
                     Preferred Citation Format
                   </label>
                   <select
                     id="prof-cite"
                     value={citationStyle}
                     onChange={(e) => setCitationStyle(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
                   >
                     <option value="IEEE">IEEE</option>
                     <option value="APA 7th">APA 7th</option>
@@ -1281,7 +1281,7 @@ export function CustomerDashboardPage({
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="prof-state" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="prof-state" className="block text-xs font-medium text-slate-700">
                     Billing State (India)
                   </label>
                   <input
@@ -1290,7 +1290,7 @@ export function CustomerDashboardPage({
                     value={billingState}
                     onChange={(e) => setBillingState(e.target.value)}
                     placeholder="e.g. Maharashtra / Karnataka"
-                    className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3.5 py-2.5 text-sm text-white focus:border-indigo-400 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                   />
                 </div>
               </div>
@@ -1298,37 +1298,37 @@ export function CustomerDashboardPage({
               <button
                 type="submit"
                 disabled={savingProfile}
-                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center rounded-lg bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-400 disabled:opacity-50"
+                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:opacity-50"
               >
                 {savingProfile ? 'Saving...' : 'Save Profile'}
               </button>
             </form>
           </div>
 
-          <div className="min-w-0 lg:col-span-5 rounded-xl border border-slate-800 bg-[#0B1022] p-5 sm:p-6 space-y-4 self-start">
-            <div className="flex items-center gap-2 text-emerald-300">
+          <div className="min-w-0 lg:col-span-5 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 space-y-4 self-start">
+            <div className="flex items-center gap-2 text-emerald-700">
               <HardDriveDownload className="h-5 w-5" aria-hidden="true" />
-              <h2 className="font-display text-lg font-bold text-white">Device Storage Access</h2>
+              <h2 className="font-display text-lg font-bold text-slate-900">Device Storage Access</h2>
             </div>
-            <p className="text-xs leading-relaxed text-slate-400">
+            <p className="text-xs leading-relaxed text-slate-600">
               Grant storage permission so approved PDFs save visibly to your device Downloads folder or Files app on desktop and mobile devices.
             </p>
-            <div className="rounded-lg border border-slate-800 bg-[#060914] p-4 space-y-2 text-xs">
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Permission Status:</span>
+                <span className="text-slate-500">Permission Status:</span>
                 <span
                   className={
                     storagePermission.granted
-                      ? 'font-semibold text-emerald-300'
-                      : 'font-semibold text-amber-300'
+                      ? 'font-semibold text-emerald-700'
+                      : 'font-semibold text-amber-700'
                   }
                 >
                   {storagePermission.granted ? 'Granted' : 'Ask Before Download'}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-slate-400">Save Target:</span>
-                <span className="text-slate-200 text-right">{deviceCapabilities.recommendedSaveLabel}</span>
+                <span className="text-slate-500">Save Target:</span>
+                <span className="text-slate-700 text-right">{deviceCapabilities.recommendedSaveLabel}</span>
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -1340,7 +1340,7 @@ export function CustomerDashboardPage({
                     setStoragePermission(updated);
                     setActionSuccess('Device storage permission granted for approved PDF downloads.');
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
                 >
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Grant Storage Permission</span>
@@ -1353,7 +1353,7 @@ export function CustomerDashboardPage({
                     setStoragePermission(readDeviceStoragePermission());
                     setActionSuccess('Device storage preference reset. We will ask before your next PDF download.');
                   }}
-                  className="rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-200 hover:border-amber-400 hover:text-amber-200"
+                  className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
                 >
                   Reset Storage Permission
                 </button>
@@ -1366,21 +1366,21 @@ export function CustomerDashboardPage({
       {activeTab === 'support' && (
         <div className="mt-6 sm:mt-8 grid gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-5">
-            <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-5 sm:p-6">
-              <div className="flex items-center gap-2 text-indigo-300">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+              <div className="flex items-center gap-2 text-blue-700">
                 <LifeBuoy className="h-5 w-5" aria-hidden="true" />
-                <h2 className="font-display text-lg font-bold text-white">Open Support Ticket</h2>
+                <h2 className="font-display text-lg font-bold text-slate-900">Open Support Ticket</h2>
               </div>
               <form onSubmit={handleCreateTicket} className="mt-5 space-y-4">
                 <div>
-                  <label htmlFor="tkt-order" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="tkt-order" className="block text-xs font-medium text-slate-700">
                     Related Order (Optional)
                   </label>
                   <select
                     id="tkt-order"
                     value={ticketOrderId}
                     onChange={(e) => setTicketOrderId(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-sm text-white"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
                   >
                     <option value="">General Inquiry</option>
                     {orders.map((o) => (
@@ -1391,7 +1391,7 @@ export function CustomerDashboardPage({
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="tkt-subject" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="tkt-subject" className="block text-xs font-medium text-slate-700">
                     Subject
                   </label>
                   <input
@@ -1402,11 +1402,11 @@ export function CustomerDashboardPage({
                     value={ticketSubject}
                     onChange={(e) => setTicketSubject(e.target.value)}
                     placeholder="e.g. Question about chapter formatting"
-                    className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-sm text-white"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label htmlFor="tkt-msg" className="block text-xs font-medium text-slate-300">
+                  <label htmlFor="tkt-msg" className="block text-xs font-medium text-slate-700">
                     Message
                   </label>
                   <textarea
@@ -1416,13 +1416,13 @@ export function CustomerDashboardPage({
                     minLength={10}
                     value={ticketMessage}
                     onChange={(e) => setTicketMessage(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#060914] px-3 py-2 text-sm text-white"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={creatingTicket}
-                  className="min-h-[44px] w-full rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+                  className="min-h-[44px] w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:opacity-50"
                 >
                   {creatingTicket ? 'Sending...' : 'Submit Ticket'}
                 </button>
@@ -1431,25 +1431,25 @@ export function CustomerDashboardPage({
           </div>
 
           <div className="min-w-0 lg:col-span-7 space-y-4">
-            <h2 className="font-display text-lg font-bold text-white">Your Support Tickets</h2>
+            <h2 className="font-display text-lg font-bold text-slate-900">Your Support Tickets</h2>
             {tickets.length === 0 ? (
-              <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-8 text-sm text-slate-400">
+              <div className="rounded-xl border border-slate-200 bg-white p-8 text-sm text-slate-600">
                 No support tickets created yet.
               </div>
             ) : (
               tickets.map((t) => (
-                <div key={t.id} className="rounded-xl border border-slate-800 bg-[#0B1022] p-5">
+                <div key={t.id} className="rounded-xl border border-slate-200 bg-white p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-mono text-indigo-300">
+                    <span className="font-mono font-semibold text-blue-700">
                       {t.ticket_number} {t.order_number ? `· ${t.order_number}` : ''}
                     </span>
-                    <span className="capitalize text-slate-300">{t.status.replace('_', ' ')}</span>
+                    <span className="capitalize font-medium text-slate-600">{t.status.replace('_', ' ')}</span>
                   </div>
-                  <h3 className="mt-2 font-semibold text-white">{t.subject}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-300">{t.message}</p>
+                  <h3 className="mt-2 font-semibold text-slate-900">{t.subject}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{t.message}</p>
                   {t.admin_reply && (
-                    <div className="mt-3 rounded-lg border border-indigo-500/30 bg-indigo-500/10 p-3 text-xs text-indigo-100">
-                      <div className="font-semibold text-indigo-200">Studio Reply:</div>
+                    <div className="mt-3 rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs text-blue-900">
+                      <div className="font-semibold text-blue-950">Studio Reply:</div>
                       <p className="mt-1">{t.admin_reply}</p>
                     </div>
                   )}

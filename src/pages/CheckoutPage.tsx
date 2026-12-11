@@ -392,7 +392,7 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
   if (authLoading || loading) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-12">
-        <div className="h-64 animate-pulse rounded-xl border border-slate-800 bg-[#0B1022]" />
+        <div className="h-64 animate-pulse rounded-xl border border-slate-200 bg-white" />
       </div>
     );
   }
@@ -400,14 +400,14 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
   if (!user) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <h1 className="font-display text-2xl font-bold text-white">Sign in to Complete Checkout</h1>
-        <p className="mt-2 text-sm text-slate-400">
+        <h1 className="font-display text-2xl font-bold text-slate-900">Sign in to Complete Checkout</h1>
+        <p className="mt-2 text-sm text-slate-600">
           Your order is protected by authenticated ownership checks.
         </p>
         <button
           type="button"
           onClick={() => onNavigate(`/login?redirect=${encodeURIComponent(`/checkout/${orderId}`)}`)}
-          className="mt-6 rounded-lg bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-6 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
         >
           Sign In
         </button>
@@ -418,12 +418,12 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
   if (!orderData) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <h1 className="font-display text-2xl font-bold text-white">Checkout Unavailable</h1>
-        <p className="mt-2 text-sm text-rose-300">{error || 'Order not found.'}</p>
+        <h1 className="font-display text-2xl font-bold text-slate-900">Checkout Unavailable</h1>
+        <p className="mt-2 text-sm text-rose-700">{error || 'Order not found.'}</p>
         <button
           type="button"
           onClick={() => onNavigate('/dashboard')}
-          className="mt-6 rounded-lg border border-slate-700 px-4 py-2 text-xs font-semibold text-white"
+          className="mt-6 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
         >
           Go to Dashboard
         </button>
@@ -447,10 +447,10 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div className="min-w-0">
-          <p className="font-mono text-xs text-indigo-300 break-all">Order {order.order_number}</p>
-          <h1 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+          <p className="font-mono text-xs text-blue-700 break-all">Order {order.order_number}</p>
+          <h1 className="mt-1 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
             {isFreeOrder
               ? 'Free Edit Request Confirmed'
               : isPaid
@@ -472,17 +472,17 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
           role="status"
           className={`mt-6 flex items-start gap-3 rounded-xl border p-4 text-sm ${
             isPaid
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
-              : 'border-amber-500/40 bg-amber-500/10 text-amber-100'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+              : 'border-amber-200 bg-amber-50 text-amber-900'
           }`}
         >
           <CheckCircle2
-            className={`mt-0.5 h-5 w-5 shrink-0 ${isPaid ? 'text-emerald-400' : 'text-amber-300'}`}
+            className={`mt-0.5 h-5 w-5 shrink-0 ${isPaid ? 'text-emerald-600' : 'text-amber-700'}`}
             aria-hidden="true"
           />
           <div>
-            <p className="font-semibold text-white">{paymentMessage}</p>
-            <p className="mt-1 text-xs text-slate-300">
+            <p className="font-semibold text-slate-900">{paymentMessage}</p>
+            <p className="mt-1 text-xs text-slate-700">
               {isPaid
                 ? 'Our team will manually craft and upload your PDF for administrator approval.'
                 : 'You can track verification updates on your Order Tracking page or Customer Dashboard.'}
@@ -492,8 +492,8 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
       )}
 
       {error && (
-        <div role="alert" className="mt-6 flex items-start gap-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200">
-          <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" aria-hidden="true" />
+        <div role="alert" className="mt-6 flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+          <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" aria-hidden="true" />
           <span>{error}</span>
         </div>
       )}
@@ -503,17 +503,17 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
           role={sheetSyncState.status === 'error' ? 'alert' : 'status'}
           className={`mt-4 rounded-xl border p-4 text-xs ${
             sheetSyncState.status === 'synced' || sheetSyncState.status === 'already_synced'
-              ? 'border-indigo-500/40 bg-indigo-500/10 text-indigo-100'
+              ? 'border-blue-200 bg-blue-50 text-blue-900'
               : sheetSyncState.status === 'error'
-                ? 'border-amber-500/40 bg-amber-500/10 text-amber-100'
-                : 'border-slate-800 bg-[#0B1022] text-slate-300'
+                ? 'border-amber-200 bg-amber-50 text-amber-900'
+                : 'border-slate-200 bg-white text-slate-700'
           }`}
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2.5">
-              <FileSpreadsheet className="mt-0.5 h-4 w-4 shrink-0 text-indigo-300" aria-hidden="true" />
+              <FileSpreadsheet className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
               <div>
-                <p className="font-semibold text-white">
+                <p className="font-semibold text-slate-900">
                   {sheetSyncState.status === 'syncing'
                     ? 'Syncing order details to Google Sheet...'
                     : sheetSyncState.status === 'synced' || sheetSyncState.status === 'already_synced'
@@ -525,7 +525,7 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                           : 'Google Sheet Sync'}
                 </p>
                 {sheetSyncState.status !== 'syncing' && (
-                  <p className="mt-1 text-slate-300">{sheetSyncState.message}</p>
+                  <p className="mt-1 text-slate-700">{sheetSyncState.message}</p>
                 )}
               </div>
             </div>
@@ -578,7 +578,7 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
               <button
                 type="button"
                 onClick={() => setManualSyncConfirmOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-400/50 bg-indigo-500/20 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500/30 shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-blue-300 bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-50 shrink-0"
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Sync to Google Sheet</span>
@@ -594,15 +594,15 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
           {isAwaitingEligibility && (
             <div
               role="status"
-              className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-5 sm:p-6 space-y-4"
+              className="rounded-xl border border-amber-200 bg-amber-50 p-5 sm:p-6 space-y-4"
             >
               <div className="flex items-start gap-3">
-                <Lock className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
+                <Lock className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
                 <div className="space-y-1.5">
-                  <h2 className="font-display text-base font-semibold text-white">
+                  <h2 className="font-display text-base font-semibold text-amber-950">
                     Payment Locked Until Owner Eligibility Approval
                   </h2>
-                  <p className="text-xs leading-relaxed text-amber-100/90">
+                  <p className="text-xs leading-relaxed text-amber-900">
                     Your application has been submitted with zero upfront charge. The storefront owner will review your project brief and confirm whether you are eligible. Payment options (Razorpay &amp; UPI) unlock automatically once approved.
                   </p>
                 </div>
@@ -611,7 +611,7 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate(`/track/${encodeURIComponent(order.order_number)}`)}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-indigo-500 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-400"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
                 >
                   <span>Track Application</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -619,7 +619,7 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate(`/services/${order.product_slug}?editOrderId=${order.id}`)}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1022] px-4 py-2 text-xs font-semibold text-slate-200 hover:border-indigo-400"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                 >
                   <span>Edit Application</span>
                 </button>
@@ -630,15 +630,15 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
           {isEligibilityRejected && (
             <div
               role="alert"
-              className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-5 sm:p-6 space-y-3"
+              className="rounded-xl border border-rose-200 bg-rose-50 p-5 sm:p-6 space-y-3"
             >
               <div className="flex items-start gap-3">
-                <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" aria-hidden="true" />
+                <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" aria-hidden="true" />
                 <div className="space-y-1.5">
-                  <h2 className="font-display text-base font-semibold text-white">
+                  <h2 className="font-display text-base font-semibold text-rose-950">
                     Application Marked Not Eligible
                   </h2>
-                  <p className="text-xs leading-relaxed text-rose-100/90">
+                  <p className="text-xs leading-relaxed text-rose-800">
                     {order.admin_notes?.trim()
                       ? `Owner Note: ${order.admin_notes}`
                       : 'The storefront owner declined this application during eligibility review. No payment was charged.'}
@@ -648,7 +648,7 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('/marketplace')}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1022] px-4 py-2 text-xs font-semibold text-slate-200 hover:border-indigo-400"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-4 py-2 text-xs font-semibold text-rose-800 hover:bg-rose-50"
               >
                 <span>Browse Services</span>
               </button>
@@ -656,18 +656,18 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
           )}
 
           {isCancelledOrRefunded && (
-            <div className="rounded-xl border border-slate-700 bg-[#0B1022] p-5 text-xs text-slate-300">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 text-xs text-slate-600">
               This order is no longer active for payment.
             </div>
           )}
 
           {canPayNow && (
-            <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-4 sm:p-6 space-y-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6 space-y-5">
               <div>
-                <h2 className="font-display text-base font-semibold text-white">
+                <h2 className="font-display text-base font-semibold text-slate-900">
                   Choose Payment Method
                 </h2>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-slate-600">
                   Pay securely in INR with Razorpay (Cards, UPI, NetBanking) or transfer directly via any UPI app.
                 </p>
               </div>
@@ -683,11 +683,11 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                   }}
                   className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg border px-3 py-3 text-xs font-semibold transition-colors ${
                     paymentMethod === 'razorpay'
-                      ? 'border-indigo-400 bg-indigo-500/15 text-white'
-                      : 'border-slate-800 bg-[#060914] text-slate-300 hover:border-slate-700'
+                      ? 'border-slate-900 bg-slate-900 text-white'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300'
                   }`}
                 >
-                  <CreditCard className="h-4 w-4 shrink-0 text-indigo-300" aria-hidden="true" />
+                  <CreditCard className={`h-4 w-4 shrink-0 ${paymentMethod === 'razorpay' ? 'text-slate-200' : 'text-slate-500'}`} aria-hidden="true" />
                   <span>Razorpay (INR)</span>
                 </button>
 
@@ -701,11 +701,11 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                   }}
                   className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg border px-3 py-3 text-xs font-semibold transition-colors ${
                     paymentMethod === 'upi'
-                      ? 'border-indigo-400 bg-indigo-500/15 text-white'
-                      : 'border-slate-800 bg-[#060914] text-slate-300 hover:border-slate-700'
+                      ? 'border-slate-900 bg-slate-900 text-white'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300'
                   }`}
                 >
-                  <QrCode className="h-4 w-4 shrink-0 text-violet-300" aria-hidden="true" />
+                  <QrCode className={`h-4 w-4 shrink-0 ${paymentMethod === 'upi' ? 'text-slate-200' : 'text-slate-500'}`} aria-hidden="true" />
                   <span>Any UPI App</span>
                 </button>
               </div>
@@ -734,41 +734,41 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
 
               {/* Tab 1: Universal Any-UPI-App Panel */}
               {paymentMethod === 'upi' && (
-                <div className="space-y-5 border-t border-slate-800 pt-5">
+                <div className="space-y-5 border-t border-slate-200 pt-5">
                   {!paymentConfig?.upiConfigured ? (
-                    <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-100 space-y-2">
-                      <p className="font-semibold text-white">Storefront UPI ID Not Configured Yet</p>
-                      <p className="text-amber-100/80">
+                    <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-2">
+                      <p className="font-semibold text-amber-950">Storefront UPI ID Not Configured Yet</p>
+                      <p className="text-amber-800">
                         Once the store owner adds a direct UPI ID in <strong>Owner Console → Payments &amp; Webhooks</strong>, the universal QR code and app intent link appear here. You can pay immediately using Razorpay instead.
                       </p>
                       <button
                         type="button"
                         onClick={() => setPaymentMethod('razorpay')}
-                        className="inline-flex items-center gap-1.5 rounded-md bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-400"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
                       >
                         <span>Switch to Razorpay Checkout</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                     </div>
                   ) : upiLoading ? (
-                    <div className="h-48 animate-pulse rounded-lg border border-slate-800 bg-[#060914]" />
+                    <div className="h-48 animate-pulse rounded-lg border border-slate-200 bg-slate-50" />
                   ) : upiSession ? (
                     <>
                       {isUpiPendingVerification || upiSession.paymentStatus === 'pending_verification' ? (
-                        <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-100 space-y-2">
-                          <div className="font-semibold text-white">
+                        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-2">
+                          <div className="font-semibold text-amber-950">
                             UPI Reference Submitted — Pending Owner Verification
                           </div>
                           <p>
-                            Submitted UTR: <span className="font-mono text-amber-200">{upiSession.submittedUtr || payment?.upi_utr}</span>.
+                            Submitted UTR: <span className="font-mono text-amber-950 font-semibold">{upiSession.submittedUtr || payment?.upi_utr}</span>.
                             The store owner will verify receipt and move your order to <strong>Paid</strong> before manual PDF preparation starts.
                           </p>
                         </div>
                       ) : null}
 
-                      <div className="grid gap-5 sm:grid-cols-12 items-center rounded-xl border border-slate-800 bg-[#060914] p-4">
+                      <div className="grid gap-5 sm:grid-cols-12 items-center rounded-xl border border-slate-200 bg-slate-50 p-4">
                         <div className="sm:col-span-5 flex flex-col items-center">
-                          <div className="rounded-xl bg-white p-2.5 shadow-sm">
+                          <div className="rounded-xl border border-slate-200 bg-white p-2.5 shadow-xs">
                             {qrDataUrl ? (
                               <img
                                 src={qrDataUrl}
@@ -781,30 +781,30 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                               </div>
                             )}
                           </div>
-                          <span className="mt-2 text-[11px] text-slate-400 text-center">
+                          <span className="mt-2 text-[11px] text-slate-500 text-center">
                             Scan with GPay · PhonePe · Paytm · BHIM · Any UPI App
                           </span>
                         </div>
 
                         <div className="min-w-0 sm:col-span-7 space-y-3 text-xs">
                           <div>
-                            <div className="text-slate-400">Pay To</div>
-                            <div className="font-semibold text-white break-words">{upiSession.payeeName}</div>
+                            <div className="text-slate-500">Pay To</div>
+                            <div className="font-semibold text-slate-900 break-words">{upiSession.payeeName}</div>
                           </div>
 
                           <div>
-                            <div className="text-slate-400">UPI ID (VPA)</div>
+                            <div className="text-slate-500">UPI ID (VPA)</div>
                             <div className="mt-1 flex flex-wrap items-center gap-2">
-                              <code className="min-w-0 break-all rounded bg-[#0B1022] px-2.5 py-1.5 font-mono text-indigo-300 border border-slate-800">
+                              <code className="min-w-0 break-all rounded bg-white px-2.5 py-1.5 font-mono text-blue-700 border border-slate-200">
                                 {upiSession.upiId}
                               </code>
                               <button
                                 type="button"
                                 onClick={() => handleCopy(upiSession.upiId, 'upi')}
-                                className="inline-flex min-h-[36px] items-center gap-1 rounded border border-slate-700 px-2.5 py-1.5 text-slate-200 hover:border-indigo-400"
+                                className="inline-flex min-h-[36px] items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1.5 text-slate-700 hover:bg-slate-100"
                               >
                                 {copiedField === 'upi' ? (
-                                  <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                                  <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
                                 ) : (
                                   <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                                 )}
@@ -814,15 +814,15 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                           </div>
 
                           <div>
-                            <div className="text-slate-400">Exact Payable Amount</div>
+                            <div className="text-slate-500">Exact Payable Amount</div>
                             <div className="mt-1 flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-base font-bold text-white tabular-nums">
+                              <span className="font-mono text-base font-bold text-slate-900 tabular-nums">
                                 {formatINRFromPaise(order.amount_paise)}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => handleCopy(upiSession.amountInrFormatted, 'amount')}
-                                className="inline-flex min-h-[36px] items-center gap-1 rounded border border-slate-700 px-2.5 py-1 text-[11px] text-slate-300 hover:border-indigo-400"
+                                className="inline-flex min-h-[36px] items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-[11px] text-slate-700 hover:bg-slate-100"
                               >
                                 {copiedField === 'amount' ? 'Copied' : 'Copy ₹'}
                               </button>
@@ -832,7 +832,7 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                           {safeUpiUri && (
                             <a
                               href={safeUpiUri}
-                              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2.5 text-xs font-semibold text-white hover:opacity-95"
+                              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-800"
                             >
                               <Smartphone className="h-4 w-4" aria-hidden="true" />
                               <span>Open Installed UPI App</span>
@@ -841,18 +841,18 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                         </div>
                       </div>
 
-                      <form onSubmit={handleSubmitUpiUtr} className="space-y-3 rounded-xl border border-slate-800 bg-[#060914] p-4">
-                        <div className="text-xs font-semibold text-white">
+                      <form onSubmit={handleSubmitUpiUtr} className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                        <div className="text-xs font-semibold text-slate-900">
                           Step 2: Submit 12-Digit UPI Transaction ID / UTR
                         </div>
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-[11px] text-slate-600">
                           After completing the transfer in your UPI app, enter the 12-digit UTR / Reference Number so the owner can verify receipt and unlock production.
                         </p>
 
                         <div className="grid gap-3 sm:grid-cols-2">
                           <div>
-                            <label htmlFor="upi-utr-input" className="block text-xs font-medium text-slate-300">
-                              UPI UTR / Reference Number <span className="text-rose-400">*</span>
+                            <label htmlFor="upi-utr-input" className="block text-xs font-medium text-slate-700">
+                              UPI UTR / Reference Number <span className="text-rose-600">*</span>
                             </label>
                             <input
                               id="upi-utr-input"
@@ -863,11 +863,11 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                               value={utrInput}
                               onChange={(e) => setUtrInput(e.target.value)}
                               placeholder="e.g. 412345678901"
-                              className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#0B1022] px-3 py-2 font-mono text-xs text-white focus:border-indigo-400 focus:outline-none"
+                              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
                             />
                           </div>
                           <div>
-                            <label htmlFor="upi-payer-id" className="block text-xs font-medium text-slate-300">
+                            <label htmlFor="upi-payer-id" className="block text-xs font-medium text-slate-700">
                               Your UPI ID (Optional)
                             </label>
                             <input
@@ -877,7 +877,7 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                               value={payerUpiInput}
                               onChange={(e) => setPayerUpiInput(e.target.value)}
                               placeholder="e.g. yourname@okicici"
-                              className="mt-1.5 w-full rounded-lg border border-slate-700 bg-[#0B1022] px-3 py-2 font-mono text-xs text-white focus:border-indigo-400 focus:outline-none"
+                              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 focus:border-slate-900 focus:outline-none"
                             />
                           </div>
                         </div>
@@ -885,7 +885,7 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                         <button
                           type="submit"
                           disabled={processing}
-                          className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-slate-950 hover:bg-emerald-400 disabled:opacity-50"
+                          className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
                         >
                           <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                           <span>
@@ -900,76 +900,76 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
             </div>
           )}
 
-          <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-4 sm:p-6">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-base font-semibold text-white">Order Specifications</h2>
+              <h2 className="font-display text-base font-semibold text-slate-900">Order Specifications</h2>
               {canEditRequirements ? (
                 <button
                   type="button"
                   onClick={() => onNavigate(`/services/${order.product_slug}?editOrderId=${order.id}`)}
-                  className="text-xs font-medium text-indigo-300 hover:text-white underline"
+                  className="text-xs font-medium text-blue-700 hover:text-blue-800 underline"
                 >
                   Edit Requirements
                 </button>
               ) : (
-                <span className="inline-flex items-center gap-1 text-xs text-slate-400">
+                <span className="inline-flex items-center gap-1 text-xs text-slate-500">
                   <Lock className="h-3 w-3" aria-hidden="true" />
                   <span>Requirements Locked</span>
                 </span>
               )}
             </div>
             <dl className="mt-4 space-y-3 text-sm">
-              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-800/70 pb-2">
-                <dt className="text-slate-400 shrink-0">Customer Name</dt>
-                <dd className="min-w-0 font-medium text-white sm:text-right break-words">
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-200 pb-2">
+                <dt className="text-slate-500 shrink-0">Customer Name</dt>
+                <dd className="min-w-0 font-medium text-slate-900 sm:text-right break-words">
                   {requirements?.customer_full_name || user.full_name}
                 </dd>
               </div>
-              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-800/70 pb-2">
-                <dt className="text-slate-400 shrink-0">Email Address</dt>
-                <dd className="min-w-0 text-slate-200 sm:text-right break-all">
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-200 pb-2">
+                <dt className="text-slate-500 shrink-0">Email Address</dt>
+                <dd className="min-w-0 text-slate-700 sm:text-right break-all">
                   {requirements?.customer_email || user.email}
                 </dd>
               </div>
               {(order.category_slug === 'academic-project-reports' || requirements?.enrollment_number) && (
-                <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-800/70 pb-2">
-                  <dt className="text-slate-400 shrink-0">Student Enrollment Number</dt>
-                  <dd className="min-w-0 font-mono font-medium text-indigo-300 sm:text-right break-all">
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-200 pb-2">
+                  <dt className="text-slate-500 shrink-0">Student Enrollment Number</dt>
+                  <dd className="min-w-0 font-mono font-medium text-blue-700 sm:text-right break-all">
                     {requirements?.enrollment_number}
                   </dd>
                 </div>
               )}
-              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-800/70 pb-2">
-                <dt className="text-slate-400 shrink-0">Service</dt>
-                <dd className="min-w-0 font-medium text-white sm:text-right break-words">{order.product_snapshot_title}</dd>
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-200 pb-2">
+                <dt className="text-slate-500 shrink-0">Service</dt>
+                <dd className="min-w-0 font-medium text-slate-900 sm:text-right break-words">{order.product_snapshot_title}</dd>
               </div>
               {order.reference_order_number && (
-                <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-800/70 pb-2">
-                  <dt className="text-slate-400 shrink-0">Original Academic Order</dt>
-                  <dd className="min-w-0 font-mono font-medium text-emerald-300 sm:text-right break-all">
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-200 pb-2">
+                  <dt className="text-slate-500 shrink-0">Original Academic Order</dt>
+                  <dd className="min-w-0 font-mono font-medium text-emerald-700 sm:text-right break-all">
                     {order.reference_order_number}
                   </dd>
                 </div>
               )}
-              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-800/70 pb-2">
-                <dt className="text-slate-400 shrink-0">Project Title</dt>
-                <dd className="min-w-0 font-medium text-white sm:text-right break-words">{requirements?.project_title}</dd>
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-200 pb-2">
+                <dt className="text-slate-500 shrink-0">Project Title</dt>
+                <dd className="min-w-0 font-medium text-slate-900 sm:text-right break-words">{requirements?.project_title}</dd>
               </div>
-              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-800/70 pb-2">
-                <dt className="text-slate-400 shrink-0">Target Pages / Style</dt>
-                <dd className="min-w-0 text-slate-200 tabular-nums sm:text-right">
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-200 pb-2">
+                <dt className="text-slate-500 shrink-0">Target Pages / Style</dt>
+                <dd className="min-w-0 text-slate-700 tabular-nums sm:text-right">
                   {requirements?.target_pages} pages · {requirements?.citation_style}
                 </dd>
               </div>
               {requirements?.deadline_date && (
-                <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-800/70 pb-2">
-                  <dt className="text-slate-400 shrink-0">Preferred Deadline</dt>
-                  <dd className="min-w-0 font-mono text-slate-200 sm:text-right">{requirements.deadline_date}</dd>
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 border-b border-slate-200 pb-2">
+                  <dt className="text-slate-500 shrink-0">Preferred Deadline</dt>
+                  <dd className="min-w-0 font-mono text-slate-700 sm:text-right">{requirements.deadline_date}</dd>
                 </div>
               )}
               <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
-                <dt className="text-slate-400 shrink-0">Reference Files</dt>
-                <dd className="min-w-0 text-slate-200 tabular-nums sm:text-right">{attachments?.length || 0} attached</dd>
+                <dt className="text-slate-500 shrink-0">Reference Files</dt>
+                <dd className="min-w-0 text-slate-700 tabular-nums sm:text-right">{attachments?.length || 0} attached</dd>
               </div>
             </dl>
           </div>
@@ -977,14 +977,14 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
 
         {/* Right: Payment Summary */}
         <div className="min-w-0 lg:col-span-5">
-          <div className="rounded-xl border border-slate-800 bg-[#0B1022] p-4 sm:p-6 space-y-5">
-            <h2 className="font-display text-base font-semibold text-white">Payment Summary</h2>
-            <div className="space-y-2 border-b border-slate-800 pb-4">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6 space-y-5">
+            <h2 className="font-display text-base font-semibold text-slate-900">Payment Summary</h2>
+            <div className="space-y-2 border-b border-slate-200 pb-4">
               <div className="flex items-baseline justify-between">
-                <span className="text-sm text-slate-400">
+                <span className="text-sm text-slate-600">
                   {isFreeOrder ? 'Total Charges' : 'Total Amount (INR)'}
                 </span>
-                <span className={`font-mono text-2xl font-bold tabular-nums ${isFreeOrder ? 'text-emerald-300' : 'text-white'}`}>
+                <span className={`font-mono text-2xl font-bold tabular-nums ${isFreeOrder ? 'text-emerald-700' : 'text-slate-900'}`}>
                   {formatAmountDisplayFromPaise(order.amount_paise)}
                 </span>
               </div>
@@ -992,17 +992,17 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
 
             {isPaid ? (
               <div className="space-y-4">
-                <div className="text-xs text-slate-300 space-y-1.5">
+                <div className="text-xs text-slate-700 space-y-1.5">
                   <div>
                     Payment Method:{' '}
-                    <span className={`font-mono uppercase ${isFreeOrder ? 'text-emerald-300' : 'text-indigo-300'}`}>
+                    <span className={`font-mono uppercase ${isFreeOrder ? 'text-emerald-700' : 'text-blue-700'}`}>
                       {isFreeOrder ? 'Free (No Charges)' : payment?.gateway || 'Verified'}
                     </span>
                   </div>
                   {!isFreeOrder && (
                     <div>
                       Transaction / UTR ID:{' '}
-                      <span className="font-mono text-indigo-300">
+                      <span className="font-mono text-blue-700">
                         {payment?.upi_utr || payment?.razorpay_payment_id || 'Verified'}
                       </span>
                     </div>
@@ -1016,7 +1016,7 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate(`/track/${order.order_number}`)}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-3 text-sm font-semibold text-white hover:opacity-95"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"
                 >
                   <span>Track Manual Fulfilment</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1032,56 +1032,56 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                         void syncPaidOrderToSheet(orderData);
                       }
                     }}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 bg-[#060914] px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-indigo-400"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                   >
-                    <FileSpreadsheet className="h-3.5 w-3.5 text-indigo-300" aria-hidden="true" />
+                    <FileSpreadsheet className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
                     <span>Sync Order to Google Sheet</span>
                   </button>
                 )}
               </div>
             ) : isAwaitingEligibility ? (
               <div className="space-y-3">
-                <div className="flex items-start gap-2 text-xs text-amber-200">
-                  <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" aria-hidden="true" />
+                <div className="flex items-start gap-2 text-xs text-amber-800">
+                  <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" aria-hidden="true" />
                   <span>
                     No payment is due yet. Checkout unlocks only after the storefront owner reviews your application and marks you eligible.
                   </span>
                 </div>
-                <div className="flex items-start gap-2 text-xs text-slate-400">
-                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+                <div className="flex items-start gap-2 text-xs text-slate-600">
+                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
                   <span>
                     You can continue editing your requirements or track application updates at any time.
                   </span>
                 </div>
               </div>
             ) : isEligibilityRejected || isCancelledOrRefunded ? (
-              <div className="flex items-start gap-2 text-xs text-slate-400">
-                <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" aria-hidden="true" />
+              <div className="flex items-start gap-2 text-xs text-slate-600">
+                <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-600" aria-hidden="true" />
                 <span>Payment is closed for this order and no charge was captured.</span>
               </div>
             ) : (
               <div className="space-y-3">
-                <div className="flex items-start gap-2 text-xs text-emerald-300">
-                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+                <div className="flex items-start gap-2 text-xs text-emerald-700">
+                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
                   <span>
                     Application approved as eligible! Complete payment below to begin manual PDF preparation.
                   </span>
                 </div>
-                <div className="flex items-start gap-2 text-xs text-slate-400">
-                  <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-300" aria-hidden="true" />
+                <div className="flex items-start gap-2 text-xs text-slate-600">
+                  <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
                   <span>
                     Razorpay payments are verified on our server; UPI UTR references are confirmed by the store owner before unlocking production.
                   </span>
                 </div>
-                <div className="flex items-start gap-2 text-xs text-slate-400">
-                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+                <div className="flex items-start gap-2 text-xs text-slate-600">
+                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
                   <span>
                     PDF delivery unlocks only after manual preparation and explicit owner approval.
                   </span>
                 </div>
                 {sheetsTarget?.configured && (
-                  <div className="flex items-start gap-2 rounded-lg border border-slate-800 bg-[#060914] p-3 text-xs text-slate-300">
-                    <FileSpreadsheet className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-300" aria-hidden="true" />
+                  <div className="flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+                    <FileSpreadsheet className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-700" aria-hidden="true" />
                     <span>
                       {hasGoogleAuth
                         ? `Google Sheet auto-sync is ready for "${sheetsTarget.spreadsheetTitle || 'Linked Sheet'}" (${sheetsTarget.sheetName || 'Orders'}) upon payment confirmation.`
@@ -1100,25 +1100,25 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="checkout-gsheet-confirm-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4"
         >
-          <div className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-xl border border-slate-700 bg-[#0B1022] p-5 sm:p-6 space-y-4">
+          <div className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 shadow-2xl">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
               <div className="min-w-0">
-                <h2 id="checkout-gsheet-confirm-title" className="font-display text-lg font-bold text-white">
+                <h2 id="checkout-gsheet-confirm-title" className="font-display text-lg font-bold text-slate-900">
                   Confirm Google Sheet Sync
                 </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                  Append paid order <span className="font-mono text-indigo-300 break-all">{order.order_number}</span> and its customer requirement details to tab &ldquo;{sheetsTarget.sheetName || 'Orders'}&rdquo; in &ldquo;{sheetsTarget.spreadsheetTitle || 'Linked Google Sheet'}&rdquo;?
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  Append paid order <span className="font-mono font-medium text-blue-700 break-all">{order.order_number}</span> and its customer requirement details to tab &ldquo;{sheetsTarget.sheetName || 'Orders'}&rdquo; in &ldquo;{sheetsTarget.spreadsheetTitle || 'Linked Google Sheet'}&rdquo;?
                 </p>
               </div>
             </div>
-            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 border-t border-slate-800 pt-4">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3 border-t border-slate-200 pt-4">
               <button
                 type="button"
                 onClick={() => setManualSyncConfirmOpen(false)}
-                className="min-h-[42px] rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 hover:text-white"
+                className="min-h-[42px] rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
                 Cancel
               </button>
@@ -1128,7 +1128,7 @@ export function CheckoutPage({ orderId, onNavigate }: CheckoutPageProps) {
                   setManualSyncConfirmOpen(false);
                   void syncPaidOrderToSheet(orderData);
                 }}
-                className="min-h-[42px] rounded-lg bg-indigo-500 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-400"
+                className="min-h-[42px] rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
               >
                 Confirm &amp; Append
               </button>

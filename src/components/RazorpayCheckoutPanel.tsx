@@ -113,7 +113,7 @@ export function RazorpayCheckoutPanel({
           service: serviceTitle,
         },
         theme: {
-          color: '#6366F1',
+          color: '#0F172A',
         },
         modal: {
           ondismiss: () => {
@@ -202,25 +202,25 @@ export function RazorpayCheckoutPanel({
   };
 
   return (
-    <div className="space-y-4 border-t border-slate-800 pt-5">
-      <div className="rounded-lg border border-slate-800 bg-[#060914] p-4 text-xs text-slate-300 space-y-2">
+    <div className="space-y-4 border-t border-slate-200 pt-5">
+      <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-slate-400">Razorpay INR Checkout Total</span>
-          <span className="font-mono text-base font-bold text-white tabular-nums">
+          <span className="text-slate-600">Razorpay INR Checkout Total</span>
+          <span className="font-mono text-base font-bold text-slate-900 tabular-nums">
             {formatINRFromPaise(amountPaise)}
           </span>
         </div>
-        <p className="text-[11px] text-slate-400">
+        <p className="text-[11px] text-slate-500">
           Pay securely in INR via Razorpay using UPI, Debit/Credit Cards, NetBanking, or Wallets. Signature verification runs strictly on our server before unlocking production.
         </p>
       </div>
 
       {!razorpayConfigured && !sandboxOrder && (
-        <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-100 space-y-1.5">
-          <p className="font-semibold text-white">Razorpay Test Sandbox Active</p>
-          <p className="text-amber-100/80">
-            Live or test <code className="text-amber-200">RAZORPAY_KEY_ID</code> /{' '}
-            <code className="text-amber-200">RAZORPAY_KEY_SECRET</code> secrets are not set on the server yet. You can run a server-signed sandbox transaction below, or connect your Razorpay API keys in server secrets.
+        <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-1.5">
+          <p className="font-semibold text-amber-950">Razorpay Test Sandbox Active</p>
+          <p className="text-amber-800">
+            Live or test <code className="font-mono text-amber-950">RAZORPAY_KEY_ID</code> /{' '}
+            <code className="font-mono text-amber-950">RAZORPAY_KEY_SECRET</code> secrets are not set on the server yet. You can run a server-signed sandbox transaction below, or connect your Razorpay API keys in server secrets.
           </p>
         </div>
       )}
@@ -230,9 +230,9 @@ export function RazorpayCheckoutPanel({
           type="button"
           disabled={processing}
           onClick={handleStartRazorpay}
-          className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[#0C2451] border border-sky-400/50 px-5 py-3 text-sm font-semibold text-white hover:bg-[#13336e] disabled:opacity-50"
+          className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50 transition-colors"
         >
-          <CreditCard className="h-4 w-4 text-sky-300" aria-hidden="true" />
+          <CreditCard className="h-4 w-4 text-slate-300" aria-hidden="true" />
           <span>
             {processing
               ? 'Connecting to Razorpay...'
@@ -242,24 +242,24 @@ export function RazorpayCheckoutPanel({
           </span>
         </button>
       ) : (
-        <div className="rounded-xl border border-indigo-500/50 bg-[#101734] p-4 sm:p-5 space-y-4">
+        <div className="rounded-xl border border-slate-300 bg-slate-50 p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display text-sm font-semibold text-white">
+            <h3 className="font-display text-sm font-semibold text-slate-900">
               Razorpay Test Mode Checkout
             </h3>
-            <span className="font-mono text-xs text-indigo-300 break-all">
+            <span className="font-mono text-xs text-blue-700 break-all">
               {sandboxOrder.razorpayOrderId}
             </span>
           </div>
-          <p className="text-xs leading-relaxed text-slate-300">
-            Order <span className="font-mono text-indigo-200">{orderNumber}</span> is ready for sandbox authorization ({formatINRFromPaise(amountPaise)} INR). Confirming generates a server-signed Razorpay payment reference and verifies it against the HMAC-SHA256 gateway contract.
+          <p className="text-xs leading-relaxed text-slate-600">
+            Order <span className="font-mono font-medium text-slate-900">{orderNumber}</span> is ready for sandbox authorization ({formatINRFromPaise(amountPaise)} INR). Confirming generates a server-signed Razorpay payment reference and verifies it against the HMAC-SHA256 gateway contract.
           </p>
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
             <button
               type="button"
               disabled={processing}
               onClick={() => handleSandboxOutcome('success')}
-              className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-slate-950 hover:bg-emerald-400 disabled:opacity-50"
+              className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
             >
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Authorize Razorpay Test Payment ({formatINRFromPaise(amountPaise)})</span>
@@ -268,7 +268,7 @@ export function RazorpayCheckoutPanel({
               type="button"
               disabled={processing}
               onClick={() => handleSandboxOutcome('failed')}
-              className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/20 disabled:opacity-50"
+              className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50"
             >
               <span>Simulate Payment Failure</span>
             </button>
@@ -276,13 +276,13 @@ export function RazorpayCheckoutPanel({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-400 pt-1">
+      <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-500 pt-1">
         <span className="inline-flex items-center gap-1.5">
-          <Lock className="h-3.5 w-3.5 text-indigo-300" aria-hidden="true" />
+          <Lock className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
           HMAC-SHA256 Server Verification
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
           Webhook Idempotency Protected
         </span>
       </div>

@@ -32,19 +32,19 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const primaryActionLabel = user ? (isOwner ? 'Owner Console' : 'My Account') : 'Sign In';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#060914]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:gap-8 sm:px-6 sm:py-3.5 lg:px-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="/"
           onClick={(e) => handleLink(e, '/')}
-          className="font-display text-base sm:text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-indigo-200 transition-colors"
+          className="font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hover:text-slate-700 transition-colors"
         >
           Project Market
         </a>
 
         {/* Zone 2: Concise single-line navigation links */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
           {navItems.map((item) => {
             const active =
               currentPath === item.path ||
@@ -56,8 +56,8 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 onClick={(e) => handleLink(e, item.path)}
                 className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b ${
                   active
-                    ? 'text-white border-indigo-400'
-                    : 'text-slate-300 border-transparent hover:text-white hover:border-slate-600'
+                    ? 'text-slate-900 border-slate-900'
+                    : 'text-slate-600 border-transparent hover:text-slate-900 hover:border-slate-300'
                 }`}
               >
                 {item.label}
@@ -71,7 +71,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           <a
             href={primaryActionPath}
             onClick={(e) => handleLink(e, primaryActionPath)}
-            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:opacity-95 transition-opacity whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
           >
             {primaryActionLabel}
           </a>
@@ -81,7 +81,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex md:hidden items-center justify-center rounded-lg border border-slate-800 p-2 text-slate-300 hover:bg-slate-900 hover:text-white min-h-[44px] min-w-[44px]"
+            className="inline-flex md:hidden items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 hover:text-slate-900 min-h-[44px] min-w-[44px]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -89,7 +89,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-800 bg-[#0A0F24] px-4 py-3 space-y-1.5">
+        <div className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-3 space-y-1.5">
           {navItems.map((item) => (
             <a
               key={item.path}
@@ -97,8 +97,8 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               onClick={(e) => handleLink(e, item.path)}
               className={`flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium ${
                 currentPath === item.path
-                  ? 'bg-indigo-500/15 text-white'
-                  : 'text-slate-300 hover:bg-slate-900 hover:text-white'
+                  ? 'bg-slate-100 text-slate-900'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
               {item.label}
@@ -107,7 +107,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           <a
             href={primaryActionPath}
             onClick={(e) => handleLink(e, primaryActionPath)}
-            className="mt-2 flex min-h-[44px] items-center justify-center rounded-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 px-4 py-2.5 text-center text-sm font-semibold text-white"
+            className="mt-2 flex min-h-[44px] items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-slate-800"
           >
             {primaryActionLabel}
           </a>
